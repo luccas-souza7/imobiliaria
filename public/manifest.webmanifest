@@ -1,0 +1,13 @@
+{
+  "name": "Casa Jardim · Alto Jardim Imóveis",
+  "short_name": "Casa Jardim",
+  "start_url": "/imobiliaria/",
+  "scope": "/imobiliaria/",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#24332a",
+  "icons": [
+    { "src": "/imobiliaria/og/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/imobiliaria/og/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
