@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "node scripts/export-plan.mjs",
+    "plan:export": "node scripts/export-plan.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

@@ -3,11 +3,358 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alto Jardim Imóveis · Casa Jardim</title>
+  <title>Casa Jardim · Alto Jardim Imóveis</title>
+  <meta name="description" content="Casa Jardim: residência térrea de 160 m² com piscina, suíte master e varanda gourmet. Explore a planta em 3D, caminhe pelos cômodos e agende sua visita." />
+  <meta name="theme-color" content="#24332a" />
+  <meta property="og:title" content="Casa Jardim · Planta 3D interativa" />
+  <meta property="og:description" content="Explore a casa em 3D, cômodo por cômodo, e agende sua visita." />
+  <meta property="og:image" content="renders/hero.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/site.css" />
+  <link rel="stylesheet" href="/src/styles/viewer.css" />
+  <link rel="stylesheet" href="/src/styles/schedule.css" />
 </head>
 <body>
-  <main style="font-family:sans-serif;display:grid;place-items:center;min-height:100vh">
-    <p>Alto Jardim Imóveis: site em construção.</p>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Alto Jardim Imóveis, início">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 34V18L20 7l14 11v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 34c0-6 3-10 6-12 3 2 6 6 6 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 22v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Alto Jardim</strong><small>Imóveis</small></span>
+      </a>
+      <nav class="main-nav" id="menu" aria-label="Principal">
+        <a href="#conceito">Conceito</a>
+        <a href="#planta" class="nav-highlight">Planta 3D</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#ficha">Ficha técnica</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-gold btn-sm header-cta" href="#contato" data-schedule>Agendar visita</a>
+      <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="/renders/hero.jpg" alt="" onerror="this.remove()" />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow reveal">Lançamento · Casa modelo disponível</p>
+        <h1 class="hero-title reveal">Casa <em>Jardim</em></h1>
+        <p class="hero-lead reveal">Residência térrea de 160 m², com piscina, suíte master e varanda gourmet aberta para o jardim. Antes de visitar, percorra a casa em 3D.</p>
+        <ul class="hero-stats reveal" aria-label="Resumo do imóvel">
+          <li><strong>160</strong><span>m² construídos</span></li>
+          <li><strong>3</strong><span>quartos, 1 suíte</span></li>
+          <li><strong>2</strong><span>vagas cobertas</span></li>
+          <li><strong>640</strong><span>m² de terreno</span></li>
+        </ul>
+        <div class="hero-actions reveal">
+          <a class="btn btn-gold" href="#planta">Explorar a planta 3D</a>
+          <a class="btn btn-ghost-light" href="#contato" data-schedule>Agendar visita</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#conceito" aria-label="Rolar para o conceito"><span></span></a>
+    </section>
+
+    <!-- CONCEITO -->
+    <section class="section concept" id="conceito">
+      <div class="container concept-grid">
+        <div class="concept-text">
+          <p class="eyebrow">Conceito</p>
+          <h2 class="section-title reveal">Uma casa que se abre <em>para o verde</em></h2>
+          <p class="reveal">A Casa Jardim foi pensada em duas alas. Os quartos ficam de um lado, longe do movimento. A área social, integrada, vai do jantar até a varanda gourmet. As portas de correr de vidro abrem o estar para a piscina, e a luz natural chega a todos os ambientes.</p>
+          <p class="reveal">Tudo em um só pavimento, sem escadas. A planta funciona bem para famílias com crianças, para quem recebe amigos e para quem quer envelhecer na mesma casa.</p>
+          <a class="link-arrow reveal" href="#planta">Ver cada cômodo em 3D</a>
+        </div>
+        <dl class="concept-numbers">
+          <div class="reveal"><dt><span data-count="640">0</span> m²</dt><dd>de terreno, com jardim nos fundos</dd></div>
+          <div class="reveal"><dt><span data-count="160">0</span> m²</dt><dd>de área construída, em um pavimento</dd></div>
+          <div class="reveal"><dt><span data-count="28">0</span> m²</dt><dd>de espelho d'água na piscina</dd></div>
+          <div class="reveal"><dt><span data-count="17">0</span></dt><dd>ambientes para explorar na planta 3D</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- PLANTA 3D -->
+    <section class="section viewer-section" id="planta">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">O diferencial</p>
+          <h2 class="section-title reveal">Planta 3D <em>interativa</em></h2>
+          <p class="section-lead reveal">Gire a maquete, veja a planta de cima ou caminhe por dentro da casa. Clique em qualquer cômodo para ver a metragem e os detalhes.</p>
+        </div>
+      </div>
+
+      <div class="viewer-wrap container-wide">
+        <div class="viewer" id="viewer" data-mode="orbit">
+          <div class="viewer-canvas" id="viewer-canvas" aria-label="Modelo 3D da Casa Jardim" role="img"></div>
+          <div class="viewer-labels" id="viewer-labels" aria-hidden="true"></div>
+
+          <div class="viewer-plan2d" id="viewer-plan2d" hidden></div>
+
+          <div class="viewer-loading" id="viewer-loading">
+            <div class="loader-ring" aria-hidden="true"></div>
+            <p>Montando a casa…</p>
+            <button class="btn btn-gold btn-sm" id="viewer-start" hidden>Carregar a planta 3D</button>
+          </div>
+
+          <div class="viewer-toolbar" role="toolbar" aria-label="Modo de visualização">
+            <div class="seg" role="radiogroup" aria-label="Modo">
+              <button role="radio" aria-checked="true" data-mode-btn="orbit" title="Girar e aproximar a maquete">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg><span>Maquete</span>
+              </button>
+              <button role="radio" aria-checked="false" data-mode-btn="top" title="Planta vista de cima">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 10h8 M11 3v18 M11 14h10"/></svg><span>Planta</span>
+              </button>
+              <button role="radio" aria-checked="false" data-mode-btn="walk" title="Caminhar por dentro da casa">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6-2-3 1-4 3 2 3 1 M9 9l-2 4 M12 15l3 3v3"/></svg><span>Passeio</span>
+              </button>
+            </div>
+            <div class="tool-group">
+              <button class="tool" data-action="tour" aria-pressed="false" title="Tour guiado pelos cômodos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Tour</span>
+              </button>
+              <button class="tool" data-action="daynight" aria-pressed="false" title="Alternar dia e noite">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>Noite</span>
+              </button>
+              <button class="tool" data-action="furniture" aria-pressed="true" title="Mostrar ou ocultar móveis">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a2 2 0 012-2h12a2 2 0 012 2v6 M4 15h16 M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3 M5 18v2 M19 18v2"/></svg><span>Móveis</span>
+              </button>
+              <button class="tool" data-action="roof" aria-pressed="false" title="Mostrar o telhado">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7 M5 10v10h14V10"/></svg><span>Telhado</span>
+              </button>
+              <button class="tool" data-action="plan2d" aria-pressed="false" title="Ver planta baixa 2D">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 12h7v8 M11 4v5 M15 12h5"/></svg><span>2D</span>
+              </button>
+              <button class="tool" data-action="fullscreen" title="Tela cheia">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg><span class="sr-only">Tela cheia</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="room-list" id="room-list" aria-label="Cômodos">
+            <button class="room-list-toggle" data-room-list-toggle aria-expanded="true">
+              <span>Cômodos</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <ul id="room-list-items"></ul>
+          </aside>
+
+          <article class="room-card" id="room-card" hidden aria-live="polite">
+            <button class="room-card-close" data-room-close aria-label="Fechar">×</button>
+            <p class="room-card-kicker" data-room-kicker></p>
+            <h3 data-room-name></h3>
+            <p class="room-card-area"><strong data-room-area></strong> m²<span data-room-dims></span></p>
+            <p data-room-desc></p>
+            <ul class="room-card-tags" data-room-tags></ul>
+            <div class="room-card-actions">
+              <button class="btn btn-sm btn-outline" data-room-walk>Caminhar aqui</button>
+              <a class="btn btn-sm btn-gold" href="#contato" data-schedule data-room-schedule>Agendar visita</a>
+            </div>
+          </article>
+
+          <div class="tour-bar" id="tour-bar" hidden>
+            <button data-tour="prev" aria-label="Cômodo anterior">←</button>
+            <span class="tour-count"><strong data-tour-index>01</strong> / <span data-tour-total>00</span></span>
+            <button data-tour="pause" aria-label="Pausar tour">❚❚</button>
+            <button data-tour="next" aria-label="Próximo cômodo">→</button>
+            <button data-tour="stop" class="tour-stop">Sair do tour</button>
+          </div>
+
+          <div class="viewer-hint" id="viewer-hint" aria-live="polite"></div>
+          <div class="walk-joystick" id="walk-joystick" hidden><span></span></div>
+          <div class="walk-crosshair" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="viewer-help">
+          <li><kbd>Arrastar</kbd> gira a maquete</li>
+          <li><kbd>Roda</kbd> ou pinça aproxima</li>
+          <li><kbd>Clique</kbd> em um cômodo para ver os detalhes</li>
+          <li><kbd>W A S D</kbd> e mouse no modo passeio</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="section features" id="diferenciais">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Diferenciais</p>
+          <h2 class="section-title reveal">Pensada nos <em>detalhes</em></h2>
+        </div>
+        <ul class="feature-grid">
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 4 3 M6 38c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 4 3 M14 26V10a4 4 0 018 0 M30 26V10a4 4 0 018 0 M14 16h16 M14 22h16"/></svg>
+            <h3>Piscina de 7 × 4 m</h3><p>Com deck de madeira e iluminação subaquática.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32 M12 40V24h24v16 M10 24l14-12 14 12 M20 18c0-3 2-5 4-6 2 1 4 3 4 6 M24 6v4"/></svg>
+            <h3>Varanda gourmet</h3><p>31 m² cobertos, com churrasqueira e bancada.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36V22a4 4 0 014-4h28a4 4 0 014 4v14 M6 30h36 M10 18v-6a2 2 0 012-2h10a2 2 0 012 2v6 M24 18v-6a2 2 0 012-2h10a2 2 0 012 2v6 M8 36v4 M40 36v4"/></svg>
+            <h3>Suíte master</h3><p>21 m², com closet e banho com janela para o jardim.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v32H6z M6 8l18 14L42 8 M24 22v18"/></svg>
+            <h3>Portas de vidro</h3><p>Panos de correr de 3,8 m integram o estar à área externa.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 4v6 M24 38v6 M4 24h6 M38 24h6 M10 10l4 4 M34 34l4 4 M38 10l-4 4 M14 34l-4 4"/></svg>
+            <h3>Energia solar</h3><p>Placas fotovoltaicas e aquecimento solar da piscina.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h36v8H6z M10 30l4-10h20l4 10 M12 38v4 M36 38v4 M14 34h2 M32 34h2"/></svg>
+            <h3>2 vagas cobertas</h3><p>Garagem com pergolado e ponto para carro elétrico.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22 M24 30c-8 0-12-6-12-14 8 0 12 6 12 14z M24 26c6 0 10-5 10-12-6 0-10 5-10 12z"/></svg>
+            <h3>Jardim de 250 m²</h3><p>Paisagismo com espécies nativas e irrigação automática.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="20" width="28" height="22" rx="3"/><path d="M16 20v-6a8 8 0 0116 0v6 M24 28v6"/></svg>
+            <h3>Casa conectada</h3><p>Fechadura digital, câmeras e automação de iluminação.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="section gallery" id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Galeria</p>
+          <h2 class="section-title reveal">Cada espaço, <em>em detalhe</em></h2>
+          <p class="section-lead reveal">Imagens geradas do próprio modelo 3D da casa.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+      <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+        <button class="lightbox-close" data-lightbox-close aria-label="Fechar">×</button>
+        <button class="lightbox-nav prev" data-lightbox-prev aria-label="Anterior">←</button>
+        <figure><img alt="" /><figcaption></figcaption></figure>
+        <button class="lightbox-nav next" data-lightbox-next aria-label="Próxima">→</button>
+      </div>
+    </section>
+
+    <!-- FICHA TÉCNICA -->
+    <section class="section spec" id="ficha">
+      <div class="container spec-grid">
+        <div>
+          <p class="eyebrow">Ficha técnica</p>
+          <h2 class="section-title reveal">Os números <em>da casa</em></h2>
+          <p class="reveal">As áreas abaixo saem direto da planta usada no modelo 3D, então batem com o que você vê na tela.</p>
+          <a class="btn btn-outline reveal" href="planta-casa-jardim.svg" download>Baixar planta baixa (SVG)</a>
+        </div>
+        <div class="spec-tables">
+          <table class="spec-table reveal">
+            <caption>Imóvel</caption>
+            <tbody>
+              <tr><th>Tipo</th><td>Casa térrea, condomínio de lotes</td></tr>
+              <tr><th>Terreno</th><td>20 × 32 m · 640 m²</td></tr>
+              <tr><th>Área construída</th><td>160 m² fechados + 79 m² cobertos</td></tr>
+              <tr><th>Pé-direito</th><td>3,00 m</td></tr>
+              <tr><th>Dormitórios</th><td>3 (1 suíte master com closet)</td></tr>
+              <tr><th>Banheiros</th><td>2 completos + lavabo</td></tr>
+              <tr><th>Vagas</th><td>2 cobertas</td></tr>
+              <tr><th>Valor</th><td>R$ 2.380.000</td></tr>
+            </tbody>
+          </table>
+          <table class="spec-table reveal" id="room-areas">
+            <caption>Áreas por ambiente</caption>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section class="section location" id="localizacao">
+      <div class="container location-grid">
+        <div>
+          <p class="eyebrow">Localização</p>
+          <h2 class="section-title reveal">Perto de tudo, <em>longe do barulho</em></h2>
+          <address class="reveal">Rua das Magnólias, 210<br />Alto de Pinheiros · São Paulo/SP</address>
+          <ul class="poi-list">
+            <li class="reveal"><span>Praça Pôr do Sol</span><strong>6 min a pé</strong></li>
+            <li class="reveal"><span>Parque Villa-Lobos</span><strong>8 min de carro</strong></li>
+            <li class="reveal"><span>Escolas e padarias</span><strong>5 min a pé</strong></li>
+            <li class="reveal"><span>Shopping mais próximo</span><strong>10 min de carro</strong></li>
+            <li class="reveal"><span>Marginal Pinheiros</span><strong>7 min de carro</strong></li>
+          </ul>
+          <p class="note">Endereço fictício. Este é um projeto demonstrativo.</p>
+        </div>
+        <div class="map-frame reveal">
+          <iframe title="Mapa da região de Alto de Pinheiros" loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-46.7290%2C-23.5560%2C-46.6990%2C-23.5390&amp;layer=mapnik&amp;marker=-23.5475%2C-46.7140"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO / CONTATO -->
+    <section class="section schedule" id="contato">
+      <div class="container schedule-grid">
+        <div class="schedule-intro">
+          <p class="eyebrow">Agende sua visita</p>
+          <h2 class="section-title reveal">Venha conhecer <em>a casa</em></h2>
+          <p class="reveal">Escolha um horário para visitar a casa modelo, pessoalmente ou por videochamada com um corretor. Se preferir, peça só um retorno.</p>
+          <p class="reveal">Não é preciso criar conta. Você recebe um protocolo, e um corretor entra em contato para confirmar.</p>
+          <ul class="schedule-points">
+            <li>Visitas de segunda a sábado</li>
+            <li>Retorno em até 2 horas úteis</li>
+            <li>Seus dados são usados só para este contato</li>
+          </ul>
+        </div>
+        <div class="schedule-card" id="schedule"></div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#inicio">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M6 34V18L20 7l14 11v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 34c0-6 3-10 6-12 3 2 6 6 6 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M20 22v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text"><strong>Alto Jardim</strong><small>Imóveis</small></span>
+        </a>
+        <p>Atendimento de segunda a sábado, das 9h às 18h.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#planta">Planta 3D</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Agendar visita</a>
+        <a href="corretor/">Área do corretor</a>
+      </nav>
+      <p class="disclaimer">Projeto de portfólio. Marca, imóvel, endereço, valores e contatos são fictícios. A planta e o modelo 3D foram criados para esta demonstração. As imagens são ilustrativas.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="#contato" data-whatsapp aria-label="Falar pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-2.6-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 000-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .8 2.8.9 3.8.8a3.2 3.2 0 002.1-1.5 2.6 2.6 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z" fill="currentColor"/></svg>
+  </a>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
