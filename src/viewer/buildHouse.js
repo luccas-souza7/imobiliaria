@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { meterBoxUV, meterPlaneUV } from './uv.js';
 import {
   walls, roomsInfo, roofs, columns, pool, deck, driveway, walkway, LOT, WALL_HEIGHT, furniture, furnDims,
 } from '../plan/house.js';
@@ -20,7 +21,7 @@ export function shapeFromPoly(poly, holes = []) {
 const rectPoly = (r) => [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]];
 
 function box(w, h, d, mat, x, y, z, { cast = true, receive = true } = {}) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  const mesh = new THREE.Mesh(meterBoxUV(new THREE.BoxGeometry(w, h, d), w, h, d), mat);
   mesh.position.set(x, y, z);
   mesh.castShadow = cast;
   mesh.receiveShadow = receive;
@@ -39,8 +40,8 @@ export function buildHouse(M) {
   site.name = 'entorno';
   root.add(site);
 
-  // Terreno do entorno com recorte do lote (a piscina é rebaixada e não pode ficar coberta)
-  const big = [[-122, -128], [138, -128], [138, 132], [-122, 132]];
+  // Terreno do entorno (terra e olival) com recorte do lote: a piscina é rebaixada e não pode ficar coberta
+  const big = [[-330, -330], [346, -330], [346, 334], [-330, 334]];
   const outer = new THREE.Mesh(shapeFromPoly(big, [rectPoly(LOT).reverse()]), M.ground);
   outer.position.y = -0.02;
   outer.receiveShadow = true;
@@ -75,7 +76,7 @@ export function buildHouse(M) {
   poolGroup.add(box(0.05, wallH, pd, M.poolTile, pool.x0, -pool.depth / 2 + 0.03, pcz, { cast: false }));
   poolGroup.add(box(0.05, wallH, pd, M.poolTile, pool.x1, -pool.depth / 2 + 0.03, pcz, { cast: false }));
   // borda de pedra
-  const edge = M.floor.stone;
+  const edge = M.coping;
   poolGroup.add(box(pw + 0.6, 0.06, 0.3, edge, pcx, 0.08, pool.z0 - 0.15));
   poolGroup.add(box(pw + 0.6, 0.06, 0.3, edge, pcx, 0.08, pool.z1 + 0.15));
   poolGroup.add(box(0.3, 0.06, pd, edge, pool.x0 - 0.15, 0.08, pcz));
@@ -106,33 +107,38 @@ export function buildHouse(M) {
   walk.receiveShadow = true;
   site.add(walk);
 
-  // Rua e calçada
-  const sidewalk = box(80, 0.12, 2.4, M.sidewalk, 8, 0.06, LOT.z1 + 1.2, { cast: false });
-  site.add(sidewalk);
-  const street = new THREE.Mesh(new THREE.PlaneGeometry(80, 9), M.street);
+  // Estrada rural em frente ao lote (o entorno completo está em surroundings.js)
+  const shoulder = box(120, 0.06, 1.6, M.floor.stone, 8, 0.03, LOT.z1 + 0.8, { cast: false });
+  site.add(shoulder);
+  const street = new THREE.Mesh(meterPlaneUV(new THREE.PlaneGeometry(400, 7), 400, 7), M.road);
   street.rotation.x = -Math.PI / 2;
-  street.position.set(8, 0.005, LOT.z1 + 2.4 + 4.5);
+  street.position.set(8, 0.01, LOT.z1 + 1.6 + 3.5);
   street.receiveShadow = true;
   site.add(street);
-  // faixa central
-  for (let x = -30; x < 46; x += 4) site.add(box(2, 0.01, 0.15, M.lacquer, x, 0.015, LOT.z1 + 6.9, { cast: false }));
 
-  // Cercas vivas nas divisas e mureta frontal
-  const hedgeH = 1.5;
-  site.add(box(0.6, hedgeH, LOT.z1 - LOT.z0 - 0.6, M.hedge, LOT.x0 + 0.3, hedgeH / 2, (LOT.z0 + LOT.z1) / 2 - 0.3));
-  site.add(box(0.6, hedgeH, LOT.z1 - LOT.z0 - 0.6, M.hedge, LOT.x1 - 0.3, hedgeH / 2, (LOT.z0 + LOT.z1) / 2 - 0.3));
-  site.add(box(LOT.x1 - LOT.x0, hedgeH, 0.6, M.hedge, (LOT.x0 + LOT.x1) / 2, hedgeH / 2, LOT.z0 + 0.3));
-  colliders.push({ x0: LOT.x0 - 1, z0: LOT.z0 - 1, x1: LOT.x0 + 0.6, z1: LOT.z1 });
-  colliders.push({ x0: LOT.x1 - 0.6, z0: LOT.z0 - 1, x1: LOT.x1 + 1, z1: LOT.z1 });
-  colliders.push({ x0: LOT.x0, z0: LOT.z0 - 1, x1: LOT.x1, z1: LOT.z0 + 0.6 });
-  // mureta frontal com vãos para a garagem e o portão
+  // Muros brancos nas divisas (como na vila do vídeo) e mureta frontal
+  const wallH2 = 1.3;
+  const sideLen = LOT.z1 - LOT.z0;
+  site.add(box(0.25, wallH2, sideLen, M.neighborWall, LOT.x0 + 0.12, wallH2 / 2, (LOT.z0 + LOT.z1) / 2));
+  site.add(box(0.25, wallH2, sideLen, M.neighborWall, LOT.x1 - 0.12, wallH2 / 2, (LOT.z0 + LOT.z1) / 2));
+  site.add(box(LOT.x1 - LOT.x0, wallH2, 0.25, M.neighborWall, (LOT.x0 + LOT.x1) / 2, wallH2 / 2, LOT.z0 + 0.12));
+  for (const x of [LOT.x0 + 0.12, LOT.x1 - 0.12]) site.add(box(0.34, 0.05, sideLen, M.coping, x, wallH2, (LOT.z0 + LOT.z1) / 2, { cast: false }));
+  site.add(box(LOT.x1 - LOT.x0, 0.05, 0.34, M.coping, (LOT.x0 + LOT.x1) / 2, wallH2, LOT.z0 + 0.12, { cast: false }));
+  colliders.push({ x0: LOT.x0 - 1, z0: LOT.z0 - 1, x1: LOT.x0 + 0.3, z1: LOT.z1 });
+  colliders.push({ x0: LOT.x1 - 0.3, z0: LOT.z0 - 1, x1: LOT.x1 + 1, z1: LOT.z1 });
+  colliders.push({ x0: LOT.x0, z0: LOT.z0 - 1, x1: LOT.x1, z1: LOT.z0 + 0.3 });
   const front = [[LOT.x0, driveway.x0], [driveway.x1, walkway.x0], [walkway.x1, LOT.x1]];
   for (const [a, b] of front) {
     if (b - a < 0.1) continue;
-    site.add(box(b - a, 0.7, 0.25, M.wall, (a + b) / 2, 0.35, LOT.z1 - 0.12));
+    site.add(box(b - a, 0.9, 0.25, M.drystone, (a + b) / 2, 0.45, LOT.z1 - 0.12));
     colliders.push({ x0: a, z0: LOT.z1 - 0.3, x1: b, z1: LOT.z1 + 0.05 });
   }
-  colliders.push({ x0: LOT.x0 - 5, z0: LOT.z1 + 0.05, x1: LOT.x1 + 5, z1: LOT.z1 + 0.6 }); // não sair para a rua
+  // limites do passeio: dá para sair pelo portão e andar pela estrada
+  colliders.push({ x0: -60, z0: LOT.z1 + 8.8, x1: 76, z1: LOT.z1 + 10 });
+  colliders.push({ x0: -61, z0: LOT.z1, x1: -60, z1: LOT.z1 + 10 });
+  colliders.push({ x0: 76, z0: LOT.z1, x1: 77, z1: LOT.z1 + 10 });
+  colliders.push({ x0: -60, z0: LOT.z1 - 0.05, x1: LOT.x0, z1: LOT.z1 + 0.3 });
+  colliders.push({ x0: LOT.x1, z0: LOT.z1 - 0.05, x1: 76, z1: LOT.z1 + 0.3 });
 
   /* ---------------- Pisos dos cômodos ---------------- */
   for (const r of roomsInfo) {
@@ -255,7 +261,7 @@ export function buildHouse(M) {
   /* ---------------- Pilares, lajes e pergolado ---------------- */
   for (const [x, z] of columns) {
     const h = z > 15 ? 2.7 : WALL_HEIGHT;
-    wallGroup.add(box(0.2, h, 0.2, M.column, x, h / 2, z));
+    wallGroup.add(box(0.2, h, 0.2, z < 0 ? M.pergolaWhite : M.column, x, h / 2, z));
     colliders.push({ x0: x - 0.12, z0: z - 0.12, x1: x + 0.12, z1: z + 0.12 });
   }
 
@@ -265,8 +271,14 @@ export function buildHouse(M) {
     const w = r.x1 - r.x0;
     const d = r.z1 - r.z0;
     if (r.kind === 'pergola') {
-      for (let x = r.x0 + 0.1; x <= r.x1; x += 0.45) roof.add(box(0.08, 0.2, d, M.pergola, x, r.y, (r.z0 + r.z1) / 2));
-      roof.add(box(w, 0.25, 0.15, M.pergola, (r.x0 + r.x1) / 2, r.y - 0.15, r.z1 - 0.2));
+      for (let x = r.x0 + 0.1; x <= r.x1; x += 0.45) wallGroup.add(box(0.08, 0.2, d, M.pergola, x, r.y, (r.z0 + r.z1) / 2));
+      wallGroup.add(box(w, 0.25, 0.15, M.pergola, (r.x0 + r.x1) / 2, r.y - 0.15, r.z1 - 0.2));
+    } else if (r.kind === 'pergola-white') {
+      // pergolado branco de lâminas (sempre visível, como no vídeo)
+      for (let z = r.z0 + 0.15; z <= r.z1 - 0.1; z += 0.32) wallGroup.add(box(w, 0.22, 0.07, M.pergolaWhite, (r.x0 + r.x1) / 2, r.y, z, { receive: false }));
+      wallGroup.add(box(w, 0.3, 0.14, M.pergolaWhite, (r.x0 + r.x1) / 2, r.y - 0.1, r.z0));
+      wallGroup.add(box(0.14, 0.3, d, M.pergolaWhite, r.x0, r.y - 0.1, (r.z0 + r.z1) / 2));
+      wallGroup.add(box(0.14, 0.3, d, M.pergolaWhite, r.x1 - 0.1, r.y - 0.1, (r.z0 + r.z1) / 2));
     } else {
       const slab = box(w, r.t, d, [M.slabEdge, M.slabEdge, M.slab, M.slab, M.slabEdge, M.slabEdge], (r.x0 + r.x1) / 2, r.y + r.t / 2, (r.z0 + r.z1) / 2);
       roof.add(slab);

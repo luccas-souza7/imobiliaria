@@ -108,10 +108,31 @@ export function createMaterials(renderer) {
 
   const tex = {
     wood: canvasTexture(512, (g, px) => woodPlanks(g, px), opt(2.4)),
-    deck: canvasTexture(512, (g, px) => woodPlanks(g, px, { base: [150, 112, 74], rows: 10, seed: 21 }), opt(2.2)),
+    deck: canvasTexture(512, (g, px) => woodPlanks(g, px, { base: [118, 70, 48], rows: 10, seed: 21 }), opt(2.2)),
     tile: canvasTexture(256, (g, px) => tiles(g, px, { base: '#e9eceb', grout: '#c4cac7', n: 4 }), opt(1.2)),
     porcelain: canvasTexture(256, (g, px) => tiles(g, px, { base: '#e6e1d8', grout: '#d6d0c4', n: 2, vary: 10, seed: 8 }), opt(1.2)),
-    stone: canvasTexture(256, (g, px) => tiles(g, px, { base: '#cfc6b6', grout: '#b3a998', n: 2, vary: 22, seed: 14 }), opt(1.0)),
+    stone: canvasTexture(256, (g, px) => tiles(g, px, { base: '#bdb8ad', grout: '#9b968b', n: 3, vary: 34, seed: 14 }), opt(1.4)),
+    soil: canvasTexture(512, (g, px) => {
+      concrete(g, px, '#8d5e3f', 41);
+      const r = rng(42);
+      for (let i = 0; i < 2600; i++) {
+        g.fillStyle = r() > 0.5 ? 'rgba(120,130,70,.35)' : 'rgba(60,35,20,.25)';
+        g.fillRect(r() * px, r() * px, 1 + r() * 4, 1 + r() * 3);
+      }
+    }, opt(6)),
+    road: canvasTexture(256, (g, px) => concrete(g, px, '#cbbd9f', 51), opt(4)),
+    drystone: canvasTexture(256, (g, px) => {
+      g.fillStyle = '#8f877a';
+      g.fillRect(0, 0, px, px);
+      const r = rng(61);
+      for (let i = 0; i < 260; i++) {
+        const v = 150 + r() * 70;
+        g.fillStyle = `rgb(${v},${v - 6},${v - 18})`;
+        g.beginPath();
+        g.ellipse(r() * px, r() * px, 8 + r() * 16, 5 + r() * 9, r() * 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, opt(1.6)),
     grass: canvasTexture(512, (g, px) => grass(g, px), opt(4)),
     concrete: canvasTexture(256, (g, px) => concrete(g, px), opt(3)),
     poolTile: canvasTexture(128, (g, px) => tiles(g, px, { base: '#7fc4d8', grout: '#e8f4f7', n: 4, vary: 14, seed: 30 }), opt(0.6)),
@@ -157,7 +178,20 @@ export function createMaterials(renderer) {
     pivotWood: std({ map: tex.wood, color: 0x6e4b30, roughness: 0.55 }),
     pergola: std({ color: 0x6b513a, roughness: 0.7 }),
     column: std({ color: 0x2b302d, roughness: 0.6 }),
-    ground: std({ color: 0x7c9160, roughness: 1 }),
+    ground: std({ map: tex.soil, roughness: 1 }),
+    soil: std({ map: tex.soil, roughness: 1 }),
+    road: std({ map: tex.road, roughness: 1 }),
+    drystone: std({ map: tex.drystone, roughness: 1 }),
+    coping: std({ color: 0xeeebe4, roughness: 0.7 }),
+    pergolaWhite: std({ color: 0xf4f2ee, roughness: 0.6 }),
+    olive: std({ color: 0x77885a, roughness: 1, flatShading: true }),
+    oliveDark: std({ color: 0x5c6e45, roughness: 1, flatShading: true }),
+    oliveTrunk: std({ color: 0x5a4a3c, roughness: 1 }),
+    neighborWall: std({ color: 0xf2efe8, roughness: 0.95 }),
+    neighborGlass: std({ color: 0x2a3336, roughness: 0.2, metalness: 0.4 }),
+    hill: std({ color: 0x7d8a5a, roughness: 1, flatShading: true }),
+    hillFar: std({ color: 0x8e9b7c, roughness: 1, flatShading: true }),
+    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.35, flatShading: true, fog: false, transparent: true, opacity: 0.96 }),
     street: std({ map: tex.concrete, color: 0x6a6a66, roughness: 0.95 }),
     sidewalk: std({ map: tex.concrete, color: 0xd7d3cb, roughness: 0.95 }),
     hedge: std({ color: 0x4f6b3c, roughness: 1 }),

@@ -301,7 +301,7 @@ export function renderPlanSvg({ interactive = false, title = true } = {}) {
 
   if (title) {
     s += rect(vx0, LOT.z1, vx1, LOT.z1 + 0.8, 'class="street"');
-    s += `<text x="${c((LOT.x0 + LOT.x1) / 2)}" y="${c(LOT.z1 + 0.5)}" text-anchor="middle" class="street-text">RUA DAS MAGNÓLIAS</text>`;
+    s += `<text x="${c((LOT.x0 + LOT.x1) / 2)}" y="${c(LOT.z1 + 0.5)}" text-anchor="middle" class="street-text">ESTRADA DAS OLIVEIRAS</text>`;
     s += `<text x="${c(LOT.x0)}" y="${c(LOT.z1 + 1.7)}" class="title">Casa Jardim · Planta baixa</text>`;
     s += `<text x="${c(LOT.x0)}" y="${c(LOT.z1 + 2.2)}" class="subtitle">ÁREA FECHADA ${fmt(totals.closed)} M² · COBERTA ${fmt(totals.covered)} M² · TERRENO ${fmt(totals.lot, 0)} M² · MEDIDAS EM METROS</text>`;
     // Norte

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { furniture, furnDims, trees, shrubs } from '../plan/house.js';
+import { oliveGeometries } from './surroundings.js';
 
 /* Peças low-poly montadas com primitivas. Origem no centro do piso da peça,
    frente voltada para +z, largura em x e profundidade em z. */
@@ -350,30 +351,24 @@ export function buildFurniture(M) {
   return group;
 }
 
-/** Paisagismo: árvores e arbustos (geometria compartilhada). */
+/** Paisagismo do lote: oliveiras (como no vídeo) e arbustos. */
 export function buildLandscape(M) {
   const group = new THREE.Group();
   group.name = 'paisagismo';
-  const trunkGeo = new THREE.CylinderGeometry(0.1, 0.16, 2.2, 7);
-  const crownGeo = new THREE.IcosahedronGeometry(1.4, 1);
-  const shrubGeo = new THREE.IcosahedronGeometry(0.55, 1);
+  const { trunk, crown } = oliveGeometries();
   for (const [x, z, s] of trees) {
-    const t = new THREE.Mesh(trunkGeo, M.trunk);
-    t.position.set(x, 1.1 * s, z);
-    t.scale.setScalar(s);
-    t.castShadow = true;
-    group.add(t);
-    const c1 = new THREE.Mesh(crownGeo, M.plant);
-    c1.position.set(x, 2.9 * s, z);
-    c1.scale.set(s, s * 1.05, s);
-    c1.castShadow = true;
-    group.add(c1);
-    const c2 = new THREE.Mesh(crownGeo, M.plantDark);
-    c2.position.set(x + 0.6 * s, 2.4 * s, z + 0.3 * s);
-    c2.scale.setScalar(s * 0.65);
-    c2.castShadow = true;
-    group.add(c2);
+    const t = new THREE.Mesh(trunk, M.oliveTrunk);
+    const c = new THREE.Mesh(crown, Math.abs(x * 3 + z) % 2 > 1 ? M.olive : M.oliveDark);
+    for (const m of [t, c]) {
+      m.position.set(x, 0, z);
+      m.scale.setScalar(s * 1.1);
+      m.rotation.y = x * 1.7 + z;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      group.add(m);
+    }
   }
+  const shrubGeo = new THREE.IcosahedronGeometry(0.55, 1);
   for (const [x, z] of shrubs) {
     const m = new THREE.Mesh(shrubGeo, Math.abs(x * 7 + z) % 2 > 1 ? M.plant : M.plantDark);
     m.position.set(x, 0.4, z);

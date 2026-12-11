@@ -166,14 +166,15 @@ export const walls = [
 /* Áreas externas e coberturas                                        */
 /* ------------------------------------------------------------------ */
 export const pool = { x0: 8, z0: -10.5, x1: 15, z1: -6.5, depth: 1.4 };
-export const deck = { x0: 7, z0: -12, x1: 16, z1: -5 };
+// Deck de madeira escura ao redor da piscina, colado à varanda gourmet (como no vídeo)
+export const deck = { x0: 6.4, z0: -12.6, x1: 16.6, z1: -3.5 };
 export const driveway = { x0: 0, z0: 15.5, x1: 6, z1: LOT.z1 };
 export const walkway = { x0: 12.2, z0: 12, x1: 13.8, z1: LOT.z1 };
 
 // Lajes (vistas no modo "telhado" e no passeio)
 export const roofs = [
   { x0: -0.45, z0: -0.45, x1: 16.45, z1: 10.45, y: WALL_HEIGHT, t: 0.3, kind: 'slab' },
-  { x0: 7, z0: -3.9, x1: 16.45, z1: -0.45, y: WALL_HEIGHT, t: 0.3, kind: 'slab' },
+  { x0: 7, z0: -3.9, x1: 16.45, z1: -0.45, y: WALL_HEIGHT, t: 0.3, kind: 'pergola-white' },
   { x0: 9, z0: 10.45, x1: 16.45, z1: 12.4, y: WALL_HEIGHT, t: 0.3, kind: 'slab' },
   { x0: -0.2, z0: 10.45, x1: 6.2, z1: 15.7, y: 2.7, t: 0.12, kind: 'pergola' },
 ];

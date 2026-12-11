@@ -6,6 +6,7 @@ import { createMaterials } from './materials.js';
 import { buildHouse, furnitureColliders, shapeFromPoly } from './buildHouse.js';
 import { buildFurniture, buildLandscape } from './furniture.js';
 import { WalkController } from './walk.js';
+import { buildSurroundings } from './surroundings.js';
 
 const HOUSE_CENTER = new THREE.Vector3(8, 0, 2.5);
 const ORBIT_DIR = new THREE.Vector3(0.62, 0.62, 0.8).normalize();
@@ -42,6 +43,12 @@ export async function createViewer(el) {
   const furn = buildFurniture(M);
   scene.add(furn);
   scene.add(buildLandscape(M));
+  const sunLight = scene.children.find((o) => o.isDirectionalLight);
+  const env = buildSurroundings(M, sunLight.position.clone().sub(sunLight.target.position));
+  scene.add(env.group);
+  house.cloudMat = M.cloud;
+  house.neighborGlass = M.neighborGlass;
+  house.sunSprite = env.sun;
   scene.add(house.nightLights);
   house.nightLights.visible = false;
   house.roof.visible = false;
@@ -54,7 +61,7 @@ export async function createViewer(el) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 4;
-  controls.maxDistance = 75;
+  controls.maxDistance = 120;
   controls.maxPolarAngle = Math.PI * 0.47;
   controls.target.copy(HOUSE_CENTER);
   controls.screenSpacePanning = true;
@@ -508,6 +515,7 @@ export async function createViewer(el) {
       setNight(state.night, house);
     }
 
+    env.update(dt);
     M.textures.water.offset.x += dt * 0.02;
     M.textures.water.offset.y += dt * 0.013;
 

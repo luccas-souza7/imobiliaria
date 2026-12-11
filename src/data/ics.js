@@ -23,7 +23,7 @@ export function visitToIcs(lead) {
     `DTSTART:${stamp(start)}`,
     `DTEND:${stamp(end)}`,
     `SUMMARY:${online ? 'Visita por vídeo' : 'Visita'} · Casa Jardim (${lead.id})`,
-    `LOCATION:${online ? 'Videochamada (o link será enviado pelo corretor)' : 'Rua das Magnólias\\, 210 · Alto de Pinheiros\\, São Paulo/SP'}`,
+    `LOCATION:${online ? 'Videochamada (o link será enviado pelo corretor)' : 'Estrada das Oliveiras\\, 210 · Santo Antônio do Pinhal\\, SP'}`,
     `DESCRIPTION:Protocolo ${lead.id}. Um corretor da Alto Jardim Imóveis vai confirmar a visita.`,
     'BEGIN:VALARM',
     'TRIGGER:-PT2H',

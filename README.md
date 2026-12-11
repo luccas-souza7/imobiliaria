@@ -11,6 +11,9 @@ Site de imobiliária com **planta 3D navegável**, agendamento de visitas e pain
 
 ## O que tem
 
+### Hero com vídeo na rolagem
+O topo é um vídeo aéreo em tela cheia que avança conforme a pessoa rola a página, com as informações da casa aparecendo ao longo do sobrevoo. O vídeo foi convertido em quadros WebP: um conjunto paisagem para desktop e um retrato 9:16 para celular (o site é mobile first). Os quadros carregam aos poucos e se misturam para a animação ficar suave.
+
 ### Planta 3D interativa
 A casa (térrea, 160 m², 3 quartos, piscina) foi projetada para este projeto, e o modelo 3D é **gerado por código a partir da planta**, sem arquivos de modelagem.
 
@@ -18,6 +21,7 @@ A casa (térrea, 160 m², 3 quartos, piscina) foi projetada para este projeto, e
 - **Planta:** vista de cima, mais uma **planta baixa 2D em SVG** com zoom e arraste.
 - **Passeio:** caminhar por dentro da casa em 1ª pessoa (WASD e mouse, ou joystick no celular), com colisão em paredes e móveis.
 - **Clique em um cômodo:** a câmera vai até ele e um cartão mostra a área, as medidas e a descrição.
+- **Entorno**: casas vizinhas, olival, estrada rural com muros de pedra, morros, nuvens e sol. O exterior (deck escuro, pergolado branco, muros brancos e oliveiras) segue a vila do vídeo do hero.
 - **Tour guiado** pelos 17 ambientes, **dia/noite** (com a iluminação interna e a da piscina acesas) e botões para mostrar ou ocultar móveis e telhado.
 
 ### Agendamento e solicitação de contato
@@ -70,4 +74,5 @@ O deploy roda em cada push na `main`, pelo GitHub Actions (`.github/workflows/de
 Vite · JavaScript sem framework · Three.js · CSS puro · IndexedDB · GitHub Pages
 
 ## Créditos das imagens
+O vídeo aéreo do hero é de Philippe Weickmann, publicado no [Pexels](https://www.pexels.com) sob a licença Pexels.
 As fotos ilustrativas vêm do [Unsplash](https://unsplash.com) e são usadas sob a licença Unsplash. Os autores são Esphera ArqEng, Zoshua Colah, Clay Banks, Paul Yarnell, Puscas Adryan, GoodLifeConstruction, Alef Morais e Rikokill. As imagens em `public/renders/` foram geradas do próprio modelo 3D.

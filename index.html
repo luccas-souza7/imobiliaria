@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#24332a" />
   <meta property="og:title" content="Casa Jardim · Planta 3D interativa" />
   <meta property="og:description" content="Explore a casa em 3D, cômodo por cômodo, e agende sua visita." />
-  <meta property="og:image" content="https://luccas-souza7.github.io/imobiliaria/photos/hero.jpg" />
+  <meta property="og:image" content="https://luccas-souza7.github.io/imobiliaria/hero/poster-d.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,28 +48,56 @@
   </header>
 
   <main id="conteudo">
-    <!-- HERO -->
-    <section class="hero" id="inicio">
-      <div class="hero-media" aria-hidden="true">
-        <img src="/photos/hero.jpg" srcset="/photos/hero-sm.jpg 960w, /photos/hero.jpg 2560w" sizes="100vw" alt="" fetchpriority="high" />
-      </div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="eyebrow reveal">Lançamento · Casa modelo disponível</p>
-        <h1 class="hero-title reveal">Casa <em>Jardim</em></h1>
-        <p class="hero-lead reveal">Residência térrea de 160 m², com piscina, suíte master e varanda gourmet aberta para o jardim. Antes de visitar, percorra a casa em 3D.</p>
-        <ul class="hero-stats reveal" aria-label="Resumo do imóvel">
-          <li><strong>160</strong><span>m² construídos</span></li>
-          <li><strong>3</strong><span>quartos, 1 suíte</span></li>
-          <li><strong>2</strong><span>vagas cobertas</span></li>
-          <li><strong>640</strong><span>m² de terreno</span></li>
-        </ul>
-        <div class="hero-actions reveal">
-          <a class="btn btn-gold" href="#planta">Explorar a planta 3D</a>
-          <a class="btn btn-ghost-light" href="#contato" data-schedule>Agendar visita</a>
+    <!-- HERO: vídeo aéreo que avança com a rolagem -->
+    <section class="hero-scroll" id="inicio" aria-label="Apresentação da Casa Jardim">
+      <div class="hero-stage">
+        <picture class="hero-poster" aria-hidden="true">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/hero/poster-m.jpg" />
+          <img src="/hero/poster-d.jpg" alt="" fetchpriority="high" />
+        </picture>
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-panels container">
+          <div class="hero-panel is-active" data-from="0" data-to="0.17">
+            <p class="eyebrow">Lançamento · Casa modelo disponível</p>
+            <h1 class="hero-title">Casa <em>Jardim</em></h1>
+            <p class="hero-lead">Residência térrea com piscina, varanda gourmet e jardim. Role para sobrevoar a casa.</p>
+          </div>
+          <div class="hero-panel" data-from="0.2" data-to="0.38">
+            <p class="eyebrow">01 · Lazer</p>
+            <h2 class="hero-h2">Piscina de <em>7 × 4 m</em></h2>
+            <p class="hero-lead">Cercada por deck de madeira e espreguiçadeiras, com sol a tarde inteira.</p>
+          </div>
+          <div class="hero-panel" data-from="0.41" data-to="0.58">
+            <p class="eyebrow">02 · Convívio</p>
+            <h2 class="hero-h2">Varanda gourmet com <em>pergolado</em></h2>
+            <p class="hero-lead">31 m² de área coberta, churrasqueira e mesa para 8, de frente para a piscina.</p>
+          </div>
+          <div class="hero-panel" data-from="0.61" data-to="0.78">
+            <p class="eyebrow">03 · Terreno</p>
+            <h2 class="hero-h2"><em>640 m²</em> cercados de verde</h2>
+            <p class="hero-lead">Muros de pedra, oliveiras e uma rua tranquila, sem vizinho colado.</p>
+          </div>
+          <div class="hero-panel hero-panel-final" data-from="0.81" data-to="1.01">
+            <p class="eyebrow">Casa Jardim · R$ 2.380.000</p>
+            <ul class="hero-stats" aria-label="Resumo do imóvel">
+              <li><strong>160</strong><span>m² térreos</span></li>
+              <li><strong>3</strong><span>quartos, 1 suíte</span></li>
+              <li><strong>2</strong><span>vagas cobertas</span></li>
+              <li><strong>640</strong><span>m² de terreno</span></li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#planta">Explorar a planta 3D</a>
+              <a class="btn btn-ghost-light" href="#contato" data-schedule>Agendar visita</a>
+            </div>
+          </div>
         </div>
+
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
+        <p class="hero-scrollcue" aria-hidden="true"><span></span>Role</p>
+        <p class="hero-credit">Imagem aérea ilustrativa · Pexels</p>
       </div>
-      <a class="scroll-hint" href="#conceito" aria-label="Rolar para o conceito"><span></span></a>
     </section>
 
     <!-- CONCEITO -->
@@ -297,20 +325,20 @@
       <div class="container location-grid">
         <div>
           <p class="eyebrow">Localização</p>
-          <h2 class="section-title reveal">Perto de tudo, <em>longe do barulho</em></h2>
-          <address class="reveal">Rua das Magnólias, 210<br />Alto de Pinheiros · São Paulo/SP</address>
+          <h2 class="section-title reveal">Na serra, <em>perto de tudo</em></h2>
+          <address class="reveal">Estrada das Oliveiras, 210 · Vale das Oliveiras<br />Santo Antônio do Pinhal · Serra da Mantiqueira/SP</address>
           <ul class="poi-list">
-            <li class="reveal"><span>Praça Pôr do Sol</span><strong>6 min a pé</strong></li>
-            <li class="reveal"><span>Parque Villa-Lobos</span><strong>8 min de carro</strong></li>
-            <li class="reveal"><span>Escolas e padarias</span><strong>5 min a pé</strong></li>
-            <li class="reveal"><span>Shopping mais próximo</span><strong>10 min de carro</strong></li>
-            <li class="reveal"><span>Marginal Pinheiros</span><strong>7 min de carro</strong></li>
+            <li class="reveal"><span>Padaria e mercado</span><strong>5 min de carro</strong></li>
+            <li class="reveal"><span>Centro da cidade</span><strong>8 min de carro</strong></li>
+            <li class="reveal"><span>Trilhas e mirantes</span><strong>10 min de carro</strong></li>
+            <li class="reveal"><span>Campos do Jordão</span><strong>30 min de carro</strong></li>
+            <li class="reveal"><span>São José dos Campos</span><strong>50 min de carro</strong></li>
           </ul>
           <p class="note">Endereço fictício. Este é um projeto demonstrativo.</p>
         </div>
         <div class="map-frame reveal">
-          <iframe title="Mapa da região de Alto de Pinheiros" loading="lazy"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-46.7290%2C-23.5560%2C-46.6990%2C-23.5390&amp;layer=mapnik&amp;marker=-23.5475%2C-46.7140"></iframe>
+          <iframe title="Mapa da região de Santo Antônio do Pinhal" loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-45.7100%2C-22.8600%2C-45.6200%2C-22.7900&amp;layer=mapnik&amp;marker=-22.8250%2C-45.6650"></iframe>
         </div>
       </div>
     </section>
@@ -354,7 +382,7 @@
         <a href="#contato">Agendar visita</a>
         <a href="corretor/">Área do corretor</a>
       </nav>
-      <p class="disclaimer">Projeto de portfólio. Marca, imóvel, endereço, valores e contatos são fictícios. A planta e o modelo 3D foram criados para esta demonstração. Fotos ilustrativas do <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Esphera ArqEng, Zoshua Colah, Clay Banks, Paul Yarnell, Puscas Adryan, GoodLifeConstruction, Alef Morais e Rikokill), usadas sob a licença Unsplash.</p>
+      <p class="disclaimer">Projeto de portfólio. Marca, imóvel, endereço, valores e contatos são fictícios. A planta e o modelo 3D foram criados para esta demonstração. Vídeo aéreo de Philippe Weickmann no <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>. Fotos ilustrativas do <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Esphera ArqEng, Zoshua Colah, Clay Banks, Paul Yarnell, Puscas Adryan, GoodLifeConstruction, Alef Morais e Rikokill), usadas sob a licença Unsplash.</p>
     </div>
   </footer>
 

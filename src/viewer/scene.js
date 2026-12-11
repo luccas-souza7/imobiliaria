@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const SKY = {
-  day: { top: new THREE.Color(0x7fb0d9), bottom: new THREE.Color(0xf3eadb), fog: new THREE.Color(0xe9e4d8) },
+  day: { top: new THREE.Color(0x5f9fdc), bottom: new THREE.Color(0xdfe9ef), fog: new THREE.Color(0xd9e3e6) },
   night: { top: new THREE.Color(0x0b1424), bottom: new THREE.Color(0x2a3850), fog: new THREE.Color(0x1a2333) },
 };
 
@@ -17,7 +17,7 @@ export function createScene(container, { mobile }) {
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(SKY.day.fog.clone(), 70, 170);
+  scene.fog = new THREE.Fog(SKY.day.fog.clone(), 110, 420);
 
   // Céu em gradiente
   const skyMat = new THREE.ShaderMaterial({
@@ -37,7 +37,7 @@ export function createScene(container, { mobile }) {
       '}',
     ].join(String.fromCharCode(10)),
   });
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), skyMat);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(520, 32, 16), skyMat);
   scene.add(sky);
 
   // Ambiente para reflexos suaves
@@ -60,7 +60,7 @@ export function createScene(container, { mobile }) {
   sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target);
 
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.08, 600);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.08, 1200);
   camera.position.set(26, 24, 30);
 
   function resize() {
@@ -97,6 +97,15 @@ export function createScene(container, { mobile }) {
       house.waterMat.emissiveIntensity = 0.25 + 0.9 * k;
       house.bollardMat.emissiveIntensity = 2.5 * k;
       house.lampMat.emissiveIntensity = 1.6 * k;
+      if (house.cloudMat) {
+        house.cloudMat.emissiveIntensity = THREE.MathUtils.lerp(0.35, 0.02, k);
+        house.cloudMat.opacity = THREE.MathUtils.lerp(0.96, 0.35, k);
+      }
+      if (house.neighborGlass) {
+        house.neighborGlass.emissive.setHex(0xffb35c);
+        house.neighborGlass.emissiveIntensity = 0.9 * k;
+      }
+      if (house.sunSprite) house.sunSprite.material.opacity = 1 - k;
     }
   }
 

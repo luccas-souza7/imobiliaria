@@ -1,7 +1,9 @@
 import { initHeader, initReveal, initCounters, initSpecTable, initScheduleLinks } from './sections/site.js';
 import { initGallery } from './sections/gallery.js';
+import { initHeroScroll } from './sections/heroScroll.js';
 import { initSchedule } from './sections/schedule.js';
 
+initHeroScroll();
 initHeader();
 initReveal();
 initCounters();

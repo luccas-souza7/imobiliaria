@@ -6,7 +6,12 @@ export function initHeader() {
   const menu = document.getElementById('menu');
   if (!header) return;
 
-  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
+  // Sobre o hero (vídeo) o topo fica transparente; depois dele, sólido
+  const hero = document.querySelector('.hero-scroll');
+  const onScroll = () => {
+    const solid = hero ? hero.getBoundingClientRect().bottom < 90 : window.scrollY > 40;
+    header.classList.toggle('is-solid', solid || header.classList.contains('menu-open'));
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
