@@ -94,6 +94,8 @@ function furnitureSvg(f) {
       g = `<rect ${base} rx="40" class="f-car"/><rect x="${-hw + 16}" y="${-hd + c(1.2)}" width="${W - 32}" height="${c(1.9)}" rx="22" class="f"/>`;
       break;
     case 'pendant':
+    case 'art':
+    case 'curtain':
       return '';
     case 'wardrobe':
       g = `<rect ${base} class="f"/><path d="M${-hw} ${-hd} L${hw} ${hd}" class="f-line"/>`;

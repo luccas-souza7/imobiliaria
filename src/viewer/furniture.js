@@ -325,6 +325,20 @@ const builders = {
     g.add(top);
     return g;
   },
+  art(M, w, d, f) {
+    const g = new THREE.Group();
+    const h = f.h || 0.8;
+    g.add(B(w, h, 0.04, M.walnut, 0, f.y || 1.35, 0));
+    const canvas = B(w - 0.08, h - 0.08, 0.02, M.rug(f.color ?? 0xb8a58a), 0, (f.y || 1.35) + 0.04, 0.02, false);
+    g.add(canvas);
+    return g;
+  },
+  curtain(M, w) {
+    const g = new THREE.Group();
+    for (let i = 0; i < 4; i++) g.add(B(w / 4 + 0.02, 2.55, 0.06, M.linen, -w / 2 + w / 8 + (i * w) / 4, 0.03, (i % 2) * 0.05, false));
+    g.add(B(w + 0.2, 0.03, 0.03, M.dark, 0, 2.62, 0, false));
+    return g;
+  },
   rug(M, w, d, f) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.012, d), M.rug(f.color ?? 0xd9cdb7));
     m.position.y = 0.04;

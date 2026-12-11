@@ -113,14 +113,15 @@ export function createMaterials(renderer) {
     porcelain: canvasTexture(256, (g, px) => tiles(g, px, { base: '#e6e1d8', grout: '#d6d0c4', n: 2, vary: 10, seed: 8 }), opt(1.2)),
     stone: canvasTexture(256, (g, px) => tiles(g, px, { base: '#bdb8ad', grout: '#9b968b', n: 3, vary: 34, seed: 14 }), opt(1.4)),
     soil: canvasTexture(512, (g, px) => {
-      concrete(g, px, '#8d5e3f', 41);
+      concrete(g, px, '#8a6b52', 41);
       const r = rng(42);
       for (let i = 0; i < 2600; i++) {
-        g.fillStyle = r() > 0.5 ? 'rgba(120,130,70,.35)' : 'rgba(60,35,20,.25)';
+        g.fillStyle = r() > 0.4 ? 'rgba(118,128,72,.42)' : 'rgba(60,40,25,.22)';
         g.fillRect(r() * px, r() * px, 1 + r() * 4, 1 + r() * 3);
       }
     }, opt(6)),
     road: canvasTexture(256, (g, px) => concrete(g, px, '#cbbd9f', 51), opt(4)),
+    asphalt: canvasTexture(256, (g, px) => concrete(g, px, '#55565a', 71), opt(3)),
     drystone: canvasTexture(256, (g, px) => {
       g.fillStyle = '#8f877a';
       g.fillRect(0, 0, px, px);
@@ -164,11 +165,12 @@ export function createMaterials(renderer) {
       concrete: std({ map: tex.concrete, roughness: 0.9 }),
       grass: std({ map: tex.grass, roughness: 1 }),
     },
-    wall: std({ color: 0xf3efe7, roughness: 0.92 }),
+    wall: std({ color: 0xf3efe7, roughness: 0.92, envMapIntensity: 0.35 }),
     wallCap: std({ color: 0x2b322d, roughness: 0.8 }),
     wallAccent: std({ map: tex.wood, color: 0xb89a74, roughness: 0.7 }),
     slab: std({ color: 0xf1ede6, roughness: 0.9, emissive: 0x3b3934, emissiveIntensity: 0.6 }),
     slabEdge: std({ color: 0x3a3f3b, roughness: 0.7 }),
+    ceiling: std({ color: 0xf4f1ea, roughness: 1, emissive: 0xe9e5dc, emissiveIntensity: 0.32, envMapIntensity: 0.15 }),
     frame: std({ color: 0x2a2e2d, roughness: 0.45, metalness: 0.6 }),
     glass: new THREE.MeshStandardMaterial({
       color: 0xa8c7d6, roughness: 0.05, metalness: 0.15, transparent: true, opacity: 0.22, depthWrite: false,
@@ -181,6 +183,7 @@ export function createMaterials(renderer) {
     ground: std({ map: tex.soil, roughness: 1 }),
     soil: std({ map: tex.soil, roughness: 1 }),
     road: std({ map: tex.road, roughness: 1 }),
+    asphalt: std({ map: tex.asphalt, roughness: 0.92 }),
     drystone: std({ map: tex.drystone, roughness: 1 }),
     coping: std({ color: 0xeeebe4, roughness: 0.7 }),
     pergolaWhite: std({ color: 0xf4f2ee, roughness: 0.6 }),
@@ -188,10 +191,10 @@ export function createMaterials(renderer) {
     oliveDark: std({ color: 0x5c6e45, roughness: 1, flatShading: true }),
     oliveTrunk: std({ color: 0x5a4a3c, roughness: 1 }),
     neighborWall: std({ color: 0xf2efe8, roughness: 0.95 }),
-    neighborGlass: std({ color: 0x2a3336, roughness: 0.2, metalness: 0.4 }),
-    hill: std({ color: 0x7d8a5a, roughness: 1, flatShading: true }),
-    hillFar: std({ color: 0x8e9b7c, roughness: 1, flatShading: true }),
-    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.35, flatShading: true, fog: false, transparent: true, opacity: 0.96 }),
+    neighborGlass: std({ color: 0x3a4a52, roughness: 0.08, metalness: 0.65 }),
+    hill: std({ color: 0x6f8257, roughness: 1 }),
+    hillFar: std({ color: 0x7d8f86, roughness: 1 }),
+    cloud: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xf4f7fb, emissiveIntensity: 0.5, fog: false, transparent: true, opacity: 0.94, depthWrite: false }),
     street: std({ map: tex.concrete, color: 0x6a6a66, roughness: 0.95 }),
     sidewalk: std({ map: tex.concrete, color: 0xd7d3cb, roughness: 0.95 }),
     hedge: std({ color: 0x4f6b3c, roughness: 1 }),

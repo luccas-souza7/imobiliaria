@@ -33,7 +33,7 @@ export async function createViewer(el) {
   // Deixa o loader aparecer antes do trabalho pesado
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
 
-  const { renderer, scene, camera, resize, setNight } = createScene(canvasHost, { mobile });
+  const { renderer, scene, camera, resize, setNight, render: renderFrame, composer } = createScene(canvasHost, { mobile });
   const M = createMaterials(renderer);
   const house = buildHouse(M);
   house.glassMat = M.glass;
@@ -48,7 +48,7 @@ export async function createViewer(el) {
   scene.add(env.group);
   house.cloudMat = M.cloud;
   house.neighborGlass = M.neighborGlass;
-  house.sunSprite = env.sun;
+  house.streetLampMat = env.lampMat;
   scene.add(house.nightLights);
   house.nightLights.visible = false;
   house.roof.visible = false;
@@ -61,7 +61,7 @@ export async function createViewer(el) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 4;
-  controls.maxDistance = 120;
+  controls.maxDistance = 160;
   controls.maxPolarAngle = Math.PI * 0.47;
   controls.target.copy(HOUSE_CENTER);
   controls.screenSpacePanning = true;
@@ -528,7 +528,7 @@ export async function createViewer(el) {
     else if (camera.view?.enabled) camera.clearViewOffset();
 
     updateLabels();
-    renderer.render(scene, camera);
+    renderFrame();
   }
 
   function setRunning(on) {
@@ -575,9 +575,11 @@ export async function createViewer(el) {
       camera.clearViewOffset();
       renderer.setPixelRatio(1);
       renderer.setSize(w, h, false);
+      composer.setPixelRatio(1);
+      composer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.render(scene, camera);
+      renderFrame();
       const url = renderer.domElement.toDataURL('image/jpeg', quality);
       renderer.setPixelRatio(prev);
       renderer.setSize(size.x, size.y, false);
@@ -587,6 +589,7 @@ export async function createViewer(el) {
     state,
     camera,
     controls,
+    renderer,
   };
   window.__casa = api;
   return api;

@@ -41,7 +41,7 @@ export function buildHouse(M) {
   root.add(site);
 
   // Terreno do entorno (terra e olival) com recorte do lote: a piscina é rebaixada e não pode ficar coberta
-  const big = [[-330, -330], [346, -330], [346, 334], [-330, 334]];
+  const big = [[-1700, -1700], [1716, -1700], [1716, 1704], [-1700, 1704]];
   const outer = new THREE.Mesh(shapeFromPoly(big, [rectPoly(LOT).reverse()]), M.ground);
   outer.position.y = -0.02;
   outer.receiveShadow = true;
@@ -106,15 +106,6 @@ export function buildHouse(M) {
   walk.position.y = 0.02;
   walk.receiveShadow = true;
   site.add(walk);
-
-  // Estrada rural em frente ao lote (o entorno completo está em surroundings.js)
-  const shoulder = box(120, 0.06, 1.6, M.floor.stone, 8, 0.03, LOT.z1 + 0.8, { cast: false });
-  site.add(shoulder);
-  const street = new THREE.Mesh(meterPlaneUV(new THREE.PlaneGeometry(400, 7), 400, 7), M.road);
-  street.rotation.x = -Math.PI / 2;
-  street.position.set(8, 0.01, LOT.z1 + 1.6 + 3.5);
-  street.receiveShadow = true;
-  site.add(street);
 
   // Muros brancos nas divisas (como na vila do vídeo) e mureta frontal
   const wallH2 = 1.3;
@@ -280,7 +271,7 @@ export function buildHouse(M) {
       wallGroup.add(box(0.14, 0.3, d, M.pergolaWhite, r.x0, r.y - 0.1, (r.z0 + r.z1) / 2));
       wallGroup.add(box(0.14, 0.3, d, M.pergolaWhite, r.x1 - 0.1, r.y - 0.1, (r.z0 + r.z1) / 2));
     } else {
-      const slab = box(w, r.t, d, [M.slabEdge, M.slabEdge, M.slab, M.slab, M.slabEdge, M.slabEdge], (r.x0 + r.x1) / 2, r.y + r.t / 2, (r.z0 + r.z1) / 2);
+      const slab = box(w, r.t, d, [M.slabEdge, M.slabEdge, M.slab, M.ceiling, M.slabEdge, M.slabEdge], (r.x0 + r.x1) / 2, r.y + r.t / 2, (r.z0 + r.z1) / 2);
       roof.add(slab);
     }
   }

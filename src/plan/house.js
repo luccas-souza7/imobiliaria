@@ -194,7 +194,7 @@ export const FURN = {
   dining: [2.0, 1.0], sideboard: [1.8, 0.45], pendant: [1.4, 0.2], counter: [3.0, 0.62],
   fridge: [0.8, 0.72], island: [2.2, 0.95], stool: [0.4, 0.4], washer: [0.62, 0.62],
   tank: [0.6, 0.55], grill: [2.8, 0.7], bench: [1.4, 0.45], planter: [1.6, 0.5],
-  car: [1.85, 4.4], lounger: [0.7, 1.9], umbrella: [2.4, 2.4], rug: [2, 3],
+  car: [1.85, 4.4], lounger: [0.7, 1.9], umbrella: [2.4, 2.4], rug: [2, 3], art: [1.2, 0.05], curtain: [0.6, 0.1],
 };
 
 export function furnDims(f) {
@@ -214,6 +214,9 @@ export const furniture = [
   { type: 'dresser', x: 4.32, z: 2.45, rot: -90, w: 1.6 },
   { type: 'armchair', x: 3.7, z: 0.95, rot: -135 },
   { type: 'rug', x: 1.9, z: 2.45, w: 2.6, d: 3.0, color: 0xd9cdb8 },
+  { type: 'art', x: 0.13, z: 2.45, rot: 90, w: 1.5, h: 0.6, y: 1.25, color: 0x8fa39a },
+  { type: 'curtain', x: 0.75, z: 0.17, rot: 0, w: 0.5 },
+  { type: 'curtain', x: 3.85, z: 0.17, rot: 0, w: 0.5 },
   // Closet
   { type: 'wardrobe', x: 6.67, z: 1.05, rot: -90, w: 1.95 },
   { type: 'wardrobe', x: 5.45, z: 1.75, rot: 180, w: 1.4, d: 0.5 },
@@ -230,6 +233,7 @@ export const furniture = [
   { type: 'desk', x: 3.8, z: 9.6, rot: 180, w: 1.3 },
   { type: 'chair', x: 3.8, z: 9.05, rot: 0 },
   { type: 'wardrobe', x: 0.32, z: 9.15, rot: 90, w: 1.5 },
+  { type: 'art', x: 2.93, z: 7.1, rot: -90, w: 1.0, h: 0.7, y: 1.4, color: 0xc9a56c },
   { type: 'rug', x: 1.4, z: 7.1, w: 1.6, d: 2.2, color: 0xcfd6cc },
   // Banho social
   { type: 'vanity', x: 3.25, z: 6.6, rot: 90, w: 0.9 },
@@ -237,16 +241,19 @@ export const furniture = [
   { type: 'shower', x: 3.8, z: 7.85, w: 1.5, d: 1.0 },
   // Quarto 3
   { type: 'bed', x: 5.65, z: 7.55, rot: 90, w: 1.0, d: 1.95 },
+  { type: 'art', x: 4.67, z: 7.55, rot: 90, w: 0.8, h: 0.6, y: 1.35, color: 0x6f8a74 },
   { type: 'wardrobe', x: 6.67, z: 6.5, rot: -90, w: 1.3 },
   { type: 'desk', x: 5.8, z: 9.6, rot: 180, w: 1.2 },
   { type: 'chair', x: 5.8, z: 9.05, rot: 0 },
   // Estar
-  { type: 'tvpanel', x: 7.12, z: 2.6, rot: 90, w: 2.6 },
+  { type: 'tvpanel', x: 7.3, z: 2.6, rot: 90, w: 2.6 },
   { type: 'sofa', x: 10.3, z: 2.6, rot: -90, w: 2.7 },
   { type: 'coffeetable', x: 8.9, z: 2.6 },
   { type: 'armchair', x: 8.9, z: 0.85, rot: 0 },
   { type: 'rug', x: 9.4, z: 2.6, w: 3.4, d: 3.0, color: 0xcdbfa6 },
   { type: 'plant', x: 11.55, z: 4.9 },
+  { type: 'curtain', x: 7.65, z: 0.17, rot: 0, w: 0.55 },
+  { type: 'curtain', x: 12.15, z: 0.17, rot: 0, w: 0.4 },
   { type: 'floorlamp', x: 11.5, z: 1.0 },
   // Jantar
   { type: 'dining', x: 9.5, z: 7.7, rot: 90, w: 2.2, d: 1.0, seats: 6 },
