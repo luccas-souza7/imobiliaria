@@ -2,10 +2,12 @@
 import { initHeader } from './sections/site.js';
 import { initMotion } from './sections/motion.js';
 import { initConsent } from './sections/consent.js';
+import { initScrollbar } from './sections/scrollbar.js';
 
 initHeader();
 initMotion();
 initConsent();
+initScrollbar();
 
 // Barra de leitura nos artigos
 const bar = document.querySelector('.read-progress span');

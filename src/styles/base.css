@@ -35,7 +35,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -158,3 +158,21 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Em fundos escuros o dourado claro mantém o contraste */
 .features .eyebrow, .schedule .eyebrow, .cta-band .eyebrow, .post-hero .eyebrow, .site-footer .eyebrow { color: var(--gold-2); }
+
+/* ---------- Barra de rolagem (ver src/sections/scrollbar.js) ----------
+   Sem trilho: só o polegar, que aparece ao rolar e esmaece parado. */
+html.has-scrollbar { scrollbar-width: none; }
+html.has-scrollbar::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.scrollbar {
+  position: fixed; z-index: 400; top: 4px; right: 0; bottom: 4px; width: 14px;
+  opacity: 0; transition: opacity .7s ease; pointer-events: none; mix-blend-mode: difference;
+}
+.scrollbar.is-visible { opacity: 1; transition-duration: .2s; pointer-events: auto; }
+.scrollbar-thumb {
+  position: absolute; top: 0; right: 4px; width: 4px; border-radius: 4px;
+  background: rgba(255, 255, 255, .78); cursor: grab; will-change: transform;
+  transition: width .25s var(--ease), right .25s var(--ease), background .25s;
+}
+.scrollbar:hover .scrollbar-thumb, .scrollbar.is-dragging .scrollbar-thumb { width: 6px; right: 3px; background: #fff; }
+.scrollbar.is-dragging .scrollbar-thumb { cursor: grabbing; }
+html.is-loading .scrollbar { display: none; }

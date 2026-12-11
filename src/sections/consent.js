@@ -26,7 +26,11 @@ export function initConsent() {
   };
   let seen = null;
   try { seen = localStorage.getItem(KEY); } catch { /* modo privado */ }
-  if (!seen) setTimeout(show, 1800);
+  if (!seen) {
+    // na página inicial, só depois da abertura
+    if (document.documentElement.classList.contains('is-loading')) window.addEventListener('site:ready', () => setTimeout(show, 2200), { once: true });
+    else setTimeout(show, 1800);
+  }
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-cookie-prefs]')) show();
   });

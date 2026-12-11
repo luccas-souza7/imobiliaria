@@ -11,8 +11,13 @@ Site de imobiliária com **planta 3D navegável**, agendamento de visitas e pain
 
 ## O que tem
 
+### Abertura e rolagem
+- **Abertura** "Carregando seu próximo lar", com a marca se desenhando e a porcentagem real de carregamento (fontes, página e vídeo do hero). Ao recarregar, a página sempre volta ao topo e passa pela abertura.
+- **Barra de rolagem própria**: só o polegar, sem trilho; aparece ao rolar e esmaece quando a página para.
+- **Seções do tamanho da tela**: no desktop e no notebook cada seção cabe inteira na janela.
+
 ### Hero com vídeo na rolagem
-O topo é um vídeo aéreo em tela cheia que avança conforme a pessoa rola a página, com as informações da casa entrando linha a linha ao longo do sobrevoo. O vídeo foi recodificado em H.264 com quadro-chave a cada 8 quadros, o que deixa a busca por tempo instantânea, e há uma versão paisagem para desktop e outra retrato 9:16 para celular (o site é mobile first). O download começa depois que a página carrega.
+O topo é um vídeo aéreo em tela cheia que avança conforme a pessoa rola a página, com as informações da casa entrando linha a linha ao longo do sobrevoo. Os textos são calculados direto da posição da rolagem, então nenhum bloco fica "fantasma" na tela. O vídeo foi recodificado em H.264 com quadro-chave a cada 8 quadros, o que deixa a busca por tempo instantânea, e há uma versão paisagem para desktop e outra retrato 9:16 para celular (o site é mobile first). O download começa depois que a página carrega.
 
 ### Planta 3D interativa
 A casa (térrea, 160 m², 3 quartos, piscina) foi projetada para este projeto, e o modelo 3D é **gerado por código a partir da planta**, sem arquivos de modelagem.
@@ -25,6 +30,9 @@ A casa (térrea, 160 m², 3 quartos, piscina) foi projetada para este projeto, e
 - **Luz e acabamento**: sombras em todo o bairro, reflexos gerados a partir do céu, oclusão de ambiente no desktop e brilho das luzes à noite. Em aparelhos lentos o visor reduz a qualidade sozinho.
 - **Tour guiado** pelos 17 ambientes, **dia/noite** (com a iluminação interna e a da piscina acesas) e botões para mostrar ou ocultar móveis e telhado.
 
+### Galeria horizontal
+A galeria fica presa na tela e a rolagem vertical passa as imagens na horizontal, quase em tela cheia, em capítulos: a casa, lazer, o clube do condomínio (piscina, academia, quadra de tênis, spa e jardins) e imagens do modelo 3D. Clique em uma imagem para ampliar.
+
 ### Agendamento e solicitação de contato
 O cliente não cria conta. Ele faz uma solicitação em etapas:
 1. escolhe entre agendar visita ou pedir retorno;
@@ -35,9 +43,10 @@ O cliente não cria conta. Ele faz uma solicitação em etapas:
 No fim recebe um **protocolo**, um arquivo **.ics** para a agenda e um resumo para guardar no WhatsApp. O cômodo que a pessoa olhava na planta 3D vai junto na solicitação.
 
 ### Conteúdo e SEO
-- Simulador de financiamento (SAC e Price), passo a passo da compra e perguntas frequentes.
+- Simulador de financiamento (SAC e Price), passo a passo da compra e perguntas frequentes em acordeão animado.
+- As etapas do agendamento trocam com transição (deslizam e a altura do cartão acompanha).
 - Blog com 6 artigos (visita, documentos, SAC ou Price, térrea ou sobrado, piscina, vida na serra), com sumário, barra de leitura e compartilhamento.
-- Termos de uso, política de privacidade (LGPD) e aviso de cookies.
+- Termos de uso e política de privacidade (LGPD), com foto no topo, e aviso de cookies.
 - Dados estruturados (RealEstateAgent, RealEstateListing, FAQPage, BlogPosting e BreadcrumbList), sitemap e preview de link para WhatsApp e redes.
 
 ### Painel do corretor (`/corretor/`)

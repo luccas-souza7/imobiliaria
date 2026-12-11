@@ -64,14 +64,24 @@ export function initMotion() {
   if (reduce || !('IntersectionObserver' in window)) {
     targets.forEach((el) => el.classList.add('is-in'));
   } else {
+    // .img-reveal começa recortado (clip-path) e por isso nunca "intersecta":
+    // observa o pai e aplica a classe no próprio elemento
+    const proxies = new Map();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        e.target.classList.add('is-in');
+        (proxies.get(e.target) || [e.target]).forEach((el) => el.classList.add('is-in'));
         io.unobserve(e.target);
       }
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    targets.forEach((el) => io.observe(el));
+    targets.forEach((el) => {
+      if (el.classList.contains('img-reveal') && el.parentElement) {
+        const host = el.parentElement;
+        if (!proxies.has(host)) proxies.set(host, []);
+        proxies.get(host).push(el);
+        io.observe(host);
+      } else io.observe(el);
+    });
   }
 
   // Elementos criados depois (galeria, blog) chamam isto
@@ -79,9 +89,19 @@ export function initMotion() {
     const els = root.querySelectorAll('.reveal, .img-reveal');
     if (reduce) { els.forEach((el) => el.classList.add('is-in')); return; }
     const io2 = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io2.unobserve(e.target); } });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        (e.target.__revealTargets || [e.target]).forEach((el) => el.classList.add('is-in'));
+        io2.unobserve(e.target);
+      });
     }, { threshold: 0.12 });
-    els.forEach((el) => io2.observe(el));
+    els.forEach((el) => {
+      if (el.classList.contains('img-reveal') && el.parentElement) {
+        const host = el.parentElement;
+        (host.__revealTargets ||= []).push(el);
+        io2.observe(host);
+      } else io2.observe(el);
+    });
   };
 
   // Ícones dos diferenciais: prepara o traço para "desenhar"
@@ -115,8 +135,13 @@ export function initMotion() {
 
   // Rolagem suave no desktop (mouse/trackpad)
   if (matchMedia('(pointer: fine)').matches) {
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -70 } });
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
     window.__lenis = lenis;
+    // durante a abertura a página fica parada no topo
+    if (document.documentElement.classList.contains('is-loading')) {
+      lenis.stop();
+      window.addEventListener('site:ready', () => { lenis.scrollTo(0, { immediate: true, force: true }); lenis.start(); }, { once: true });
+    }
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     // dentro do visor 3D a roda é do visor

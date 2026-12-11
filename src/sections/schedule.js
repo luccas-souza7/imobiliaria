@@ -70,6 +70,54 @@ export function initSchedule(host) {
     </div>`;
   }
 
+  function hoursHTML(sel) {
+    return `<p class="sch-hours-title">${sel ? `Horários de ${WEEK_LONG[sel.day.getDay()]}, ${sel.day.getDate()} de ${MONTHS_LONG[sel.day.getMonth()]}` : 'Selecione um dia no calendário'}</p>
+            <div class="sch-hours" role="listbox" aria-label="Horários">
+              ${sel ? sel.hours.map((h, i) => `<button type="button" role="option" style="--i:${i}" class="sch-hour ${h.time === data.visit.time ? 'is-sel' : ''}" data-time="${h.time}" ${h.free ? '' : 'disabled'} aria-selected="${h.time === data.visit.time}"><span>${h.time}</span><small>${h.free ? 'livre' : 'ocupado'}</small></button>`).join('') : ''}
+            </div>`;
+  }
+
+  /* ---------- Transições entre etapas ----------
+     A etapa atual desliza e some, a nova entra do lado certo e a altura do
+     cartão acompanha a troca, sem salto. dir: 1 avança, -1 volta. */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  let busy = false;
+  async function swap(dir, fn) {
+    if (reduce || busy) { await fn(); return; }
+    busy = true;
+    try {
+      const h0 = body.offsetHeight;
+      const n0 = nav.offsetHeight;
+      const out = [body, nav].map((el) => el.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(${dir * -26}px, 0, 0)` }],
+        { duration: 220, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' },
+      ));
+      await Promise.all(out.map((a) => a.finished.catch(() => {})));
+      await fn();
+      const h1 = body.offsetHeight;
+      const n1 = nav.offsetHeight;
+      body.style.overflow = 'hidden';
+      const grow = body.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: 460, easing: EASE });
+      if (n0 !== n1) nav.animate([{ height: `${n0}px` }, { height: `${n1}px` }], { duration: 460, easing: EASE });
+      const ins = [body, nav].map((el, i) => el.animate(
+        [{ opacity: 0, transform: `translate3d(${dir * 34}px, 0, 0)` }, { opacity: 1, transform: 'none' }],
+        { duration: 560, delay: i * 60, easing: EASE, fill: 'backwards' },
+      ));
+      out.forEach((a) => a.cancel());
+      // os itens da nova etapa entram em cascata
+      body.querySelectorAll('h3, .sch-options > *, .sch-cal, .sch-hours-box, .sch-vtype > *, .sch-grid > *, .sch-field, .sch-check, .sch-summary, .sch-chip').forEach((el, i) => {
+        el.animate([{ opacity: 0, transform: 'translate3d(0, 12px, 0)' }, { opacity: 1, transform: 'none' }],
+          { duration: 520, delay: 60 + Math.min(i, 8) * 45, easing: EASE, fill: 'backwards' });
+      });
+      await grow.finished.catch(() => {});
+      body.style.overflow = '';
+      await Promise.all(ins.map((a) => a.finished.catch(() => {})));
+    } finally {
+      busy = false;
+    }
+  }
+
   const steps = () => (data.mode === 'visita' ? ['tipo', 'horario', 'interesse', 'contato'] : ['tipo', 'interesse', 'contato']);
   const LABELS = { tipo: 'Atendimento', horario: 'Data e horário', interesse: 'Seu interesse', contato: 'Seus dados' };
 
@@ -89,8 +137,8 @@ export function initSchedule(host) {
     const last = step === list.length - 1;
     nav.innerHTML = `
       ${errorText ? `<p class="sch-error" role="alert">${esc(errorText)}</p>` : ''}
-      ${step > 0 ? '<button type="button" class="btn btn-outline btn-sm" data-back>Voltar</button>' : '<span></span>'}
-      <button type="submit" class="btn btn-gold" data-next>${last ? (data.mode === 'visita' ? 'Confirmar agendamento' : 'Enviar solicitação') : 'Continuar'}</button>`;
+      ${step > 0 ? '<button type="button" class="btn btn-outline sch-btn" data-back>Voltar</button>' : '<span></span>'}
+      <button type="submit" class="btn btn-gold sch-btn" data-next>${last ? (data.mode === 'visita' ? 'Confirmar agendamento' : 'Enviar solicitação') : 'Continuar'}</button>`;
   }
 
   function option(name, value, label, desc = '', checked = false, extra = '') {
@@ -121,16 +169,13 @@ export function initSchedule(host) {
         <h3>Escolha o dia e o horário</h3>
         <div class="sch-cal-wrap">
           ${renderCalendar()}
-          <div class="sch-hours-box">
-            <p class="sch-hours-title">${sel ? `Horários de ${WEEK_LONG[sel.day.getDay()]}, ${sel.day.getDate()} de ${MONTHS_LONG[sel.day.getMonth()]}` : 'Selecione um dia no calendário'}</p>
-            <div class="sch-hours" role="listbox" aria-label="Horários">
-              ${sel ? sel.hours.map((h) => `<button type="button" role="option" class="sch-hour ${h.time === data.visit.time ? 'is-sel' : ''}" data-time="${h.time}" ${h.free ? '' : 'disabled'} aria-selected="${h.time === data.visit.time}">${h.time}${h.free ? '' : '<small>ocupado</small>'}</button>`).join('') : ''}
+          <div class="sch-side">
+            <div class="sch-hours-box">${hoursHTML(sel)}</div>
+            <div class="sch-options two sch-vtype" role="radiogroup" aria-label="Tipo de visita">
+              ${option('vtype', 'presencial', 'Presencial', 'Na casa, com um corretor', data.visit.type === 'presencial')}
+              ${option('vtype', 'video', 'Por vídeo', 'Ao vivo, com um corretor', data.visit.type === 'video')}
             </div>
           </div>
-        </div>
-        <div class="sch-options two">
-          ${option('vtype', 'presencial', 'Presencial', 'Na casa modelo, com um corretor', data.visit.type === 'presencial')}
-          ${option('vtype', 'video', 'Por vídeo', 'O corretor mostra a casa ao vivo', data.visit.type === 'video')}
         </div>`;
     }
     if (s === 'interesse') {
@@ -220,7 +265,7 @@ export function initSchedule(host) {
         room: data.room, message: data.message, consent: true,
         visit: data.mode === 'visita' ? { ...data.visit } : null,
       });
-      renderDone(lead);
+      await swap(1, () => renderDone(lead));
     } catch (err) {
       if (err.message === 'slot-taken') {
         data.visit.time = null;
@@ -262,7 +307,7 @@ export function initSchedule(host) {
       Object.assign(data, { visit: { date: null, time: null, type: 'presencial' }, message: '', consent: false, room: null });
       calMonth = null;
       step = 0;
-      renderStep();
+      swap(-1, renderStep);
     });
   }
 
@@ -274,20 +319,30 @@ export function initSchedule(host) {
     if (err) { renderNav(err); return; }
     if (step === steps().length - 1) { submit(); return; }
     step += 1;
-    await renderStep();
-    body.querySelector('h3')?.focus?.();
+    await swap(1, renderStep);
+    body.querySelector('h3')?.focus?.({ preventScroll: true });
   });
   form.addEventListener('click', async (e) => {
     if (e.target.closest('[data-back]')) {
+      if (busy) return;
       collect();
       step = Math.max(0, step - 1);
-      renderStep();
+      swap(-1, renderStep);
+      return;
     }
-    const nav = e.target.closest('[data-cal]');
-    if (nav && !nav.disabled) {
+    const calBtn = e.target.closest('[data-cal]');
+    if (calBtn && !calBtn.disabled) {
       collect();
-      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(nav.dataset.cal), 1);
-      renderStep();
+      const dir = Number(calBtn.dataset.cal);
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + dir, 1);
+      const cal = body.querySelector('.sch-cal');
+      cal.outerHTML = renderCalendar();
+      const fresh = body.querySelector('.sch-cal');
+      if (!reduce) {
+        fresh.querySelector('.sch-cal-grid').animate([{ opacity: 0, transform: `translate3d(${dir * 30}px, 0, 0)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: EASE });
+        fresh.querySelector('.sch-cal-head strong').animate([{ opacity: 0, transform: 'translate3d(0, 8px, 0)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE });
+      }
+      fresh.querySelector(`[data-cal="${dir}"]`)?.focus({ preventScroll: true });
       return;
     }
     const day = e.target.closest('[data-date]');
@@ -295,7 +350,23 @@ export function initSchedule(host) {
       collect();
       data.visit.date = day.dataset.date;
       data.visit.time = null;
-      renderStep();
+      body.querySelectorAll('[data-date]').forEach((b) => {
+        const on = b === day;
+        b.classList.toggle('is-sel', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      const sel = slots.find((d) => d.date === data.visit.date);
+      const box = body.querySelector('.sch-hours-box');
+      box.innerHTML = hoursHTML(sel);
+      if (!reduce) {
+        box.querySelector('.sch-hours-title').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+        box.querySelectorAll('.sch-hour').forEach((b, i) => b.animate(
+          [{ opacity: 0, transform: 'translate3d(0, 10px, 0) scale(.96)' }, { opacity: 1, transform: 'none' }],
+          { duration: 460, delay: i * 50, easing: EASE, fill: 'backwards' },
+        ));
+      }
+      renderNav();
+      return;
     }
     const hour = e.target.closest('[data-time]');
     if (hour) {
@@ -308,7 +379,9 @@ export function initSchedule(host) {
     }
     if (e.target.closest('[data-clear-room]')) {
       data.room = null;
-      renderStep();
+      const chip = body.querySelector('.sch-chip');
+      if (reduce || !chip) renderStep();
+      else chip.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9)' }], { duration: 260, easing: 'ease-in' }).finished.then(() => renderStep());
     }
   });
   form.addEventListener('change', (e) => {

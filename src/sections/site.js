@@ -115,7 +115,7 @@ export function initScheduleLinks() {
     e.preventDefault();
     const room = a.dataset.roomName;
     const target = document.getElementById('contato');
-    if (window.__lenis) window.__lenis.scrollTo(target, { offset: -60 });
+    if (window.__lenis) window.__lenis.scrollTo(target);
     else target?.scrollIntoView({ behavior: 'smooth' });
     window.dispatchEvent(new CustomEvent('schedule:focus', { detail: { room } }));
   });

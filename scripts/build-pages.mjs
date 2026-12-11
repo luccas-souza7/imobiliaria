@@ -294,23 +294,27 @@ ${footer}`);
 }
 
 /* ---------------- Páginas legais ---------------- */
-for (const [slug, title, description] of [
-  ['termos', 'Termos de uso', 'Condições de uso do site da Alto Jardim Imóveis: informações do imóvel, simulador, agendamento e conteúdo.'],
-  ['privacidade', 'Política de privacidade', 'Como a Alto Jardim Imóveis trata os dados enviados pelo site, conforme a LGPD: finalidade, base legal, prazo de guarda e direitos do titular.'],
+for (const [slug, title, description, lead, image] of [
+  ['termos', 'Termos de uso', 'Condições de uso do site da Alto Jardim Imóveis: informações do imóvel, simulador, agendamento e conteúdo.',
+    'As regras para usar o site, o simulador e o agendamento de visitas, em linguagem direta.', 'photos/termos'],
+  ['privacidade', 'Política de privacidade', 'Como a Alto Jardim Imóveis trata os dados enviados pelo site, conforme a LGPD: finalidade, base legal, prazo de guarda e direitos do titular.',
+    'O que fazemos com os dados que você envia, por quanto tempo guardamos e como exercer os seus direitos.', 'photos/privacidade'],
 ]) {
   const body = read(`src/content/legal/${slug}.html`);
   rmSync(new URL(`${slug}/`, root), { recursive: true, force: true });
-  write(`${slug}/index.html`, `${head({ title: `${title} · Alto Jardim Imóveis`, description, path: `${slug}/`, jsonld: [breadcrumb([['Início', ''], [title, `${slug}/`]])] })}
+  write(`${slug}/index.html`, `${head({ title: `${title} · Alto Jardim Imóveis`, description, path: `${slug}/`, image: `${image}-sm.jpg`, imageAlt: title, jsonld: [breadcrumb([['Início', ''], [title, `${slug}/`]])] })}
 ${header(slug)}
   <main id="conteudo">
-    <section class="page-hero page-hero-plain">
-      <div class="container">
+    <header class="post-hero legal-hero">
+      <div class="post-hero-media"><img src="/${image}-sm.jpg" srcset="/${image}-sm.jpg 1200w, /${image}.jpg 2400w" sizes="100vw" alt="" fetchpriority="high" data-parallax="0.08" /></div>
+      <div class="container post-hero-inner">
         <nav class="crumbs" aria-label="Você está em"><a href="${BASE}">Início</a><span>/</span><span aria-current="page">${title}</span></nav>
         <p class="eyebrow">Documentos</p>
         <h1 class="page-title" data-split>${title}</h1>
+        <p class="legal-lead reveal">${lead}</p>
         <p class="post-meta">Última atualização: ${formatDate(LEGAL_UPDATED)}</p>
       </div>
-    </section>
+    </header>
     <section class="section section-tight">
       <div class="container legal-layout">
         <div class="prose">
