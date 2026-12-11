@@ -4,6 +4,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Painel do corretor · Alto Jardim Imóveis</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#24332a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/admin.css" />
 </head>
-<body><p>Painel do corretor: em construção.</p></body>
+<body class="admin">
+  <!-- Entrada -->
+  <section class="gate" id="gate">
+    <div class="gate-card">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M6 34V18L20 7l14 11v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M14 34c0-6 3-10 6-12 3 2 6 6 6 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 22v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <p class="eyebrow">Alto Jardim Imóveis</p>
+      <h1>Painel do corretor</h1>
+      <p>Aqui chegam as solicitações de contato e as visitas agendadas pelo site. O corretor acompanha cada cliente pelo funil, anota o que conversou e marca as visitas.</p>
+      <button class="btn btn-gold" id="enter-demo" type="button">Entrar como corretor (demo)</button>
+      <p class="gate-note">Demonstração sem senha. Os dados ficam salvos só neste navegador (IndexedDB) e vêm com clientes fictícios.</p>
+      <a class="gate-back" href="../">← Voltar ao site</a>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="../" title="Ver o site">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 34V18L20 7l14 11v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 34c0-6 3-10 6-12 3 2 6 6 6 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 22v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Alto Jardim</strong><small>Corretores</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Visões">
+        <button role="tab" aria-selected="true" data-tab="funil">Funil</button>
+        <button role="tab" aria-selected="false" data-tab="lista">Lista</button>
+        <button role="tab" aria-selected="false" data-tab="agenda">Agenda</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" data-export title="Exportar CSV"><svg viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg><span>CSV</span></button>
+        <button class="icon-btn" data-reset title="Restaurar dados de exemplo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7 M4 4v5h5"/></svg><span>Restaurar</span></button>
+        <div class="user">
+          <span class="avatar">MC</span>
+          <span class="user-name">Marina Costa<small>Corretora · CRECI 000000</small></span>
+          <button class="icon-btn" data-logout title="Sair"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4 M10 8l-4 4 4 4 M6 12h10"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+      <section class="view" id="view-funil" role="tabpanel">
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <section class="view" id="view-lista" role="tabpanel" hidden>
+        <div class="filters">
+          <input type="search" id="q" placeholder="Buscar por nome, protocolo, e-mail ou telefone" aria-label="Buscar" />
+          <select id="f-status" aria-label="Status"><option value="">Todos os status</option></select>
+          <select id="f-type" aria-label="Tipo"><option value="">Visitas e retornos</option><option value="visita">Só visitas</option><option value="retorno">Só retornos</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="leads-table">
+            <thead><tr><th>Protocolo</th><th>Cliente</th><th>Contato</th><th>Interesse</th><th>Visita</th><th>Status</th><th>Recebido</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="view-agenda" role="tabpanel" hidden>
+        <div class="agenda-head">
+          <button class="icon-btn" data-week="-1" aria-label="Semana anterior">←</button>
+          <h2 id="week-label"></h2>
+          <button class="icon-btn" data-week="1" aria-label="Próxima semana">→</button>
+          <button class="btn btn-outline btn-sm" data-week="0">Hoje</button>
+        </div>
+        <div class="agenda" id="agenda"></div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" hidden aria-label="Detalhes do cliente">
+      <div class="drawer-panel" role="dialog" aria-modal="true">
+        <button class="drawer-close" data-close aria-label="Fechar">×</button>
+        <div id="detail"></div>
+      </div>
+    </aside>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/src/admin/main.js"></script>
+</body>
 </html>

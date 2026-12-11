@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#24332a" />
   <meta property="og:title" content="Casa Jardim · Planta 3D interativa" />
   <meta property="og:description" content="Explore a casa em 3D, cômodo por cômodo, e agende sua visita." />
-  <meta property="og:image" content="renders/hero.jpg" />
+  <meta property="og:image" content="https://luccas-souza7.github.io/imobiliaria/photos/hero.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +51,7 @@
     <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <img src="/renders/hero.jpg" alt="" onerror="this.remove()" />
+        <img src="/photos/hero.jpg" srcset="/photos/hero-sm.jpg 960w, /photos/hero.jpg 2560w" sizes="100vw" alt="" fetchpriority="high" />
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
@@ -82,12 +82,18 @@
           <p class="reveal">Tudo em um só pavimento, sem escadas. A planta funciona bem para famílias com crianças, para quem recebe amigos e para quem quer envelhecer na mesma casa.</p>
           <a class="link-arrow reveal" href="#planta">Ver cada cômodo em 3D</a>
         </div>
+        <div class="concept-side">
+        <figure class="concept-photo reveal">
+          <img src="/photos/piscina-sm.jpg" srcset="/photos/piscina-sm.jpg 960w, /photos/piscina.jpg 1920w" sizes="(max-width: 860px) 100vw, 45vw" alt="Piscina com deck de madeira e espreguiçadeiras" loading="lazy" />
+          <figcaption>Imagem ilustrativa</figcaption>
+        </figure>
         <dl class="concept-numbers">
           <div class="reveal"><dt><span data-count="640">0</span> m²</dt><dd>de terreno, com jardim nos fundos</dd></div>
           <div class="reveal"><dt><span data-count="160">0</span> m²</dt><dd>de área construída, em um pavimento</dd></div>
           <div class="reveal"><dt><span data-count="28">0</span> m²</dt><dd>de espelho d'água na piscina</dd></div>
           <div class="reveal"><dt><span data-count="17">0</span></dt><dd>ambientes para explorar na planta 3D</dd></div>
         </dl>
+        </div>
       </div>
     </section>
 
@@ -243,7 +249,7 @@
         <div class="section-head">
           <p class="eyebrow">Galeria</p>
           <h2 class="section-title reveal">Cada espaço, <em>em detalhe</em></h2>
-          <p class="section-lead reveal">Imagens geradas do próprio modelo 3D da casa.</p>
+          <p class="section-lead reveal">Fotos de referência do padrão de acabamento e imagens geradas do próprio modelo 3D da casa.</p>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
       </div>
@@ -311,6 +317,7 @@
 
     <!-- AGENDAMENTO / CONTATO -->
     <section class="section schedule" id="contato">
+      <div class="schedule-bg" aria-hidden="true"><img src="/photos/gourmet-sm.jpg" srcset="/photos/gourmet-sm.jpg 960w, /photos/gourmet.jpg 1920w" sizes="100vw" alt="" loading="lazy" /></div>
       <div class="container schedule-grid">
         <div class="schedule-intro">
           <p class="eyebrow">Agende sua visita</p>
@@ -347,7 +354,7 @@
         <a href="#contato">Agendar visita</a>
         <a href="corretor/">Área do corretor</a>
       </nav>
-      <p class="disclaimer">Projeto de portfólio. Marca, imóvel, endereço, valores e contatos são fictícios. A planta e o modelo 3D foram criados para esta demonstração. As imagens são ilustrativas.</p>
+      <p class="disclaimer">Projeto de portfólio. Marca, imóvel, endereço, valores e contatos são fictícios. A planta e o modelo 3D foram criados para esta demonstração. Fotos ilustrativas do <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Esphera ArqEng, Zoshua Colah, Clay Banks, Paul Yarnell, Puscas Adryan, GoodLifeConstruction, Alef Morais e Rikokill), usadas sob a licença Unsplash.</p>
     </div>
   </footer>
 

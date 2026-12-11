@@ -1,1 +1,290 @@
-export function initSchedule() {}
+import { createLead, listSlots } from '../data/leadsRepository.js';
+import { downloadIcs } from '../data/ics.js';
+
+const BASE = import.meta.env.BASE_URL;
+const WEEK = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const BUDGETS = ['Até R$ 1,5 mi', 'R$ 1,5 a 2 mi', 'R$ 2 a 2,5 mi', 'Acima de R$ 2,5 mi'];
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function maskPhone(v) {
+  const d = v.replace(/\D/g, '').slice(0, 11);
+  if (d.length <= 2) return d.length ? `(${d}` : '';
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+export function formatVisit(v) {
+  const [y, m, d] = v.date.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${WEEK[dt.getDay()]}, ${d} de ${MONTHS[m - 1]} às ${v.time.replace(':', 'h')}`;
+}
+
+export function initSchedule(host) {
+  if (!host) return;
+
+  const data = {
+    mode: 'visita', // visita | retorno
+    visit: { date: null, time: null, type: 'presencial' },
+    goal: 'morar', budget: BUDGETS[2], financing: 'nao', room: null, message: '',
+    name: '', phone: '', email: '', contactPref: 'whatsapp', bestTime: 'tarde', consent: false,
+  };
+  let step = 0;
+  let slots = null;
+
+  const steps = () => (data.mode === 'visita' ? ['tipo', 'horario', 'interesse', 'contato'] : ['tipo', 'interesse', 'contato']);
+  const LABELS = { tipo: 'Atendimento', horario: 'Data e horário', interesse: 'Seu interesse', contato: 'Seus dados' };
+
+  host.innerHTML = '<form class="sch" novalidate><div class="sch-progress"></div><div class="sch-body" aria-live="polite"></div><div class="sch-nav"></div></form>';
+  const form = host.querySelector('form');
+  const progress = host.querySelector('.sch-progress');
+  const body = host.querySelector('.sch-body');
+  const nav = host.querySelector('.sch-nav');
+
+  function renderProgress() {
+    const list = steps();
+    progress.innerHTML = list.map((s, i) => `<span class="${i < step ? 'done' : i === step ? 'current' : ''}"><b>${i + 1}</b>${LABELS[s]}</span>`).join('');
+  }
+
+  function renderNav(errorText = '') {
+    const list = steps();
+    const last = step === list.length - 1;
+    nav.innerHTML = `
+      ${errorText ? `<p class="sch-error" role="alert">${esc(errorText)}</p>` : ''}
+      ${step > 0 ? '<button type="button" class="btn btn-outline btn-sm" data-back>Voltar</button>' : '<span></span>'}
+      <button type="submit" class="btn btn-gold" data-next>${last ? (data.mode === 'visita' ? 'Confirmar agendamento' : 'Enviar solicitação') : 'Continuar'}</button>`;
+  }
+
+  function option(name, value, label, desc = '', checked = false, extra = '') {
+    return `<label class="sch-option ${extra}"><input type="radio" name="${name}" value="${value}" ${checked ? 'checked' : ''}/>
+      <span><strong>${label}</strong>${desc ? `<small>${desc}</small>` : ''}</span></label>`;
+  }
+
+  async function renderStep() {
+    renderProgress();
+    const s = steps()[step];
+    if (s === 'tipo') {
+      body.innerHTML = `
+        <h3>Como prefere ser atendido?</h3>
+        <div class="sch-options">
+          ${option('mode', 'visita', 'Agendar uma visita', 'Escolha dia e horário para conhecer a casa modelo', data.mode === 'visita', 'big')}
+          ${option('mode', 'retorno', 'Quero que um corretor me ligue', 'Sem horário marcado: retornamos em até 2 horas úteis', data.mode === 'retorno', 'big')}
+        </div>
+        ${data.room ? `<p class="sch-chip">Interesse vindo da planta 3D: <strong>${esc(data.room)}</strong> <button type="button" data-clear-room aria-label="Remover">×</button></p>` : ''}`;
+    }
+    if (s === 'horario') {
+      body.innerHTML = '<h3>Escolha o dia e o horário</h3><div class="sch-loading">Carregando agenda…</div>';
+      slots = await listSlots(30);
+      if (steps()[step] !== 'horario') return;
+      if (!data.visit.date) data.visit.date = slots.find((d) => !d.closed && d.hours.some((h) => h.free))?.date;
+      const day = slots.find((d) => d.date === data.visit.date);
+      body.innerHTML = `
+        <h3>Escolha o dia e o horário</h3>
+        <div class="sch-days" role="listbox" aria-label="Dias disponíveis">
+          ${slots.map((d) => {
+            const free = d.hours.filter((h) => h.free).length;
+            const dis = d.closed || !free;
+            return `<button type="button" role="option" class="sch-day ${d.date === data.visit.date ? 'is-sel' : ''}" data-date="${d.date}" ${dis ? 'disabled' : ''} aria-selected="${d.date === data.visit.date}">
+              <small>${WEEK[d.day.getDay()]}</small><strong>${d.day.getDate()}</strong><small>${MONTHS[d.day.getMonth()]}</small>
+              <em>${d.closed ? 'fechado' : free ? `${free} livres` : 'lotado'}</em></button>`;
+          }).join('')}
+        </div>
+        <div class="sch-hours" role="listbox" aria-label="Horários">
+          ${day ? day.hours.map((h) => `<button type="button" role="option" class="sch-hour ${h.time === data.visit.time ? 'is-sel' : ''}" data-time="${h.time}" ${h.free ? '' : 'disabled'} aria-selected="${h.time === data.visit.time}">${h.time}${h.free ? '' : '<small>ocupado</small>'}</button>`).join('') : ''}
+        </div>
+        <div class="sch-options two">
+          ${option('vtype', 'presencial', 'Presencial', 'Na casa modelo, com um corretor', data.visit.type === 'presencial')}
+          ${option('vtype', 'video', 'Por vídeo', 'O corretor mostra a casa ao vivo', data.visit.type === 'video')}
+        </div>`;
+    }
+    if (s === 'interesse') {
+      body.innerHTML = `
+        <h3>Conte um pouco sobre o que procura</h3>
+        <div class="sch-options two">
+          ${option('goal', 'morar', 'Para morar', '', data.goal === 'morar')}
+          ${option('goal', 'investir', 'Para investir', '', data.goal === 'investir')}
+        </div>
+        <div class="sch-grid">
+          <label class="sch-field"><span>Faixa de investimento</span>
+            <select name="budget">${BUDGETS.map((b) => `<option ${b === data.budget ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
+          <label class="sch-field"><span>Pretende financiar?</span>
+            <select name="financing"><option value="nao" ${data.financing === 'nao' ? 'selected' : ''}>Não, à vista</option><option value="sim" ${data.financing === 'sim' ? 'selected' : ''}>Sim, parte do valor</option><option value="avaliar" ${data.financing === 'avaliar' ? 'selected' : ''}>Quero avaliar</option></select></label>
+        </div>
+        <label class="sch-field"><span>Mensagem (opcional)</span>
+          <textarea name="message" rows="3" maxlength="600" placeholder="Dúvidas, permuta, pets, o que quiser contar">${esc(data.message)}</textarea></label>`;
+    }
+    if (s === 'contato') {
+      body.innerHTML = `
+        <h3>Para quem o corretor deve retornar?</h3>
+        <div class="sch-grid">
+          <label class="sch-field full"><span>Nome completo</span><input name="name" autocomplete="name" required value="${esc(data.name)}" /></label>
+          <label class="sch-field"><span>Celular / WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required value="${esc(data.phone)}" /></label>
+          <label class="sch-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required value="${esc(data.email)}" /></label>
+          <label class="sch-field"><span>Prefere contato por</span>
+            <select name="contactPref"><option value="whatsapp">WhatsApp</option><option value="ligacao">Ligação</option><option value="email">E-mail</option></select></label>
+          <label class="sch-field"><span>Melhor período</span>
+            <select name="bestTime"><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label>
+        </div>
+        <label class="sch-check"><input type="checkbox" name="consent" ${data.consent ? 'checked' : ''}/>
+          <span>Autorizo o uso dos meus dados apenas para este atendimento, conforme a LGPD.</span></label>
+        ${data.mode === 'visita' && data.visit.date ? `<p class="sch-summary">Visita ${data.visit.type === 'video' ? 'por vídeo' : 'presencial'} · ${formatVisit(data.visit)}</p>` : ''}`;
+      body.querySelector('[name=contactPref]').value = data.contactPref;
+      body.querySelector('[name=bestTime]').value = data.bestTime;
+    }
+    renderNav();
+  }
+
+  function collect() {
+    const f = new FormData(form);
+    const s = steps()[step];
+    if (s === 'tipo') data.mode = f.get('mode') || data.mode;
+    if (s === 'horario') data.visit.type = f.get('vtype') || data.visit.type;
+    if (s === 'interesse') {
+      data.goal = f.get('goal');
+      data.budget = f.get('budget');
+      data.financing = f.get('financing');
+      data.message = String(f.get('message') || '').trim();
+    }
+    if (s === 'contato') {
+      data.name = String(f.get('name') || '').trim();
+      data.phone = String(f.get('phone') || '').trim();
+      data.email = String(f.get('email') || '').trim();
+      data.contactPref = f.get('contactPref');
+      data.bestTime = f.get('bestTime');
+      data.consent = f.get('consent') === 'on';
+    }
+  }
+
+  function validate() {
+    const s = steps()[step];
+    body.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+    const mark = (name) => body.querySelector(`[name=${name}]`)?.closest('.sch-field, .sch-check')?.classList.add('is-invalid');
+    if (s === 'horario' && (!data.visit.date || !data.visit.time)) return 'Escolha um dia e um horário livre.';
+    if (s === 'contato') {
+      const errs = [];
+      if (data.name.split(/\s+/).filter(Boolean).length < 2) { mark('name'); errs.push('nome e sobrenome'); }
+      if (data.phone.replace(/\D/g, '').length < 10) { mark('phone'); errs.push('um celular com DDD'); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { mark('email'); errs.push('um e-mail válido'); }
+      if (!data.consent) { mark('consent'); errs.push('a autorização de uso dos dados'); }
+      if (errs.length) return `Falta informar ${errs.join(', ').replace(/, ([^,]*)$/, ' e $1')}.`;
+    }
+    return '';
+  }
+
+  async function submit() {
+    const btn = nav.querySelector('[data-next]');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    try {
+      const lead = await createLead({
+        type: data.mode,
+        name: data.name, phone: data.phone, email: data.email,
+        contactPref: data.contactPref, bestTime: data.bestTime,
+        goal: data.goal, budget: data.budget, financing: data.financing,
+        room: data.room, message: data.message, consent: true,
+        visit: data.mode === 'visita' ? { ...data.visit } : null,
+      });
+      renderDone(lead);
+    } catch (err) {
+      if (err.message === 'slot-taken') {
+        data.visit.time = null;
+        step = steps().indexOf('horario');
+        await renderStep();
+        renderNav('Esse horário acabou de ser reservado. Escolha outro, por favor.');
+        return;
+      }
+      console.error(err);
+      renderNav('Não foi possível enviar agora. Tente de novo em instantes.');
+    }
+  }
+
+  function renderDone(lead) {
+    progress.innerHTML = '';
+    nav.innerHTML = '';
+    const first = lead.name.split(' ')[0];
+    const resumo = lead.visit
+      ? `Visita ${lead.visit.type === 'video' ? 'por vídeo' : 'presencial'} na Casa Jardim: ${formatVisit(lead.visit)}. Protocolo ${lead.id}.`
+      : `Pedido de retorno sobre a Casa Jardim. Protocolo ${lead.id}.`;
+    body.innerHTML = `
+      <div class="sch-done">
+        <div class="sch-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <p class="eyebrow">Solicitação recebida</p>
+        <h3>Obrigado, ${esc(first)}!</h3>
+        <p class="sch-protocol">Protocolo <strong>${lead.id}</strong></p>
+        <p>${lead.visit
+          ? `Sua visita ficou pré-agendada para <strong>${formatVisit(lead.visit)}</strong>${lead.visit.type === 'video' ? ', por videochamada' : ''}. Um corretor vai confirmar pelo ${{ whatsapp: 'WhatsApp', ligacao: 'telefone', email: 'e-mail' }[lead.contactPref]}.`
+          : `Um corretor vai entrar em contato pelo ${{ whatsapp: 'WhatsApp', ligacao: 'telefone', email: 'e-mail' }[lead.contactPref]} no período da ${{ manha: 'manhã', tarde: 'tarde', noite: 'noite' }[lead.bestTime]}.`}</p>
+        <div class="sch-done-actions">
+          ${lead.visit ? '<button type="button" class="btn btn-gold btn-sm" data-ics>Adicionar à agenda</button>' : ''}
+          <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(resumo)}">Guardar resumo no WhatsApp</a>
+        </div>
+        <p class="sch-demo">Demonstração: <a href="${BASE}corretor/?lead=${lead.id}" target="_blank" rel="noopener">veja este pedido no painel do corretor</a>.</p>
+        <button type="button" class="link-arrow sch-again" data-again>Fazer outra solicitação</button>
+      </div>`;
+    body.querySelector('[data-ics]')?.addEventListener('click', () => downloadIcs(lead));
+    body.querySelector('[data-again]').addEventListener('click', () => {
+      Object.assign(data, { visit: { date: null, time: null, type: 'presencial' }, message: '', consent: false, room: null });
+      step = 0;
+      renderStep();
+    });
+  }
+
+  /* ---------------- Eventos ---------------- */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    collect();
+    const err = validate();
+    if (err) { renderNav(err); return; }
+    if (step === steps().length - 1) { submit(); return; }
+    step += 1;
+    await renderStep();
+    body.querySelector('h3')?.focus?.();
+  });
+  form.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-back]')) {
+      collect();
+      step = Math.max(0, step - 1);
+      renderStep();
+    }
+    const day = e.target.closest('[data-date]');
+    if (day) {
+      collect();
+      data.visit.date = day.dataset.date;
+      data.visit.time = null;
+      renderStep();
+    }
+    const hour = e.target.closest('[data-time]');
+    if (hour) {
+      data.visit.time = hour.dataset.time;
+      form.querySelectorAll('[data-time]').forEach((b) => {
+        b.classList.toggle('is-sel', b === hour);
+        b.setAttribute('aria-selected', String(b === hour));
+      });
+      renderNav();
+    }
+    if (e.target.closest('[data-clear-room]')) {
+      data.room = null;
+      renderStep();
+    }
+  });
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'mode') { data.mode = e.target.value; renderProgress(); renderNav(); }
+  });
+  form.addEventListener('input', (e) => {
+    if (e.target.name === 'phone') e.target.value = maskPhone(e.target.value);
+  });
+
+  // Vindo de um botão "Agendar visita" (ex.: do cartão de um cômodo)
+  window.addEventListener('schedule:focus', (e) => {
+    const room = e.detail?.room;
+    if (room && room !== data.room) {
+      data.room = room;
+      data.mode = 'visita';
+      if (step === 0) renderStep();
+    }
+  });
+
+  renderStep();
+}

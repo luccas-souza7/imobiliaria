@@ -1,15 +1,20 @@
 const BASE = import.meta.env.BASE_URL;
 
-// Imagens capturadas do próprio modelo 3D (scripts/capture-renders.mjs)
-export const renders = [
-  { file: 'fachada.jpg', caption: 'Fachada e varanda de entrada' },
-  { file: 'piscina.jpg', caption: 'Piscina e deck' },
-  { file: 'estar.jpg', caption: 'Estar integrado' },
-  { file: 'cozinha.jpg', caption: 'Cozinha com ilha' },
-  { file: 'suite.jpg', caption: 'Suíte master' },
-  { file: 'gourmet.jpg', caption: 'Varanda gourmet' },
-  { file: 'noite.jpg', caption: 'A casa à noite' },
-  { file: 'maquete.jpg', caption: 'Maquete vista de cima' },
+/*
+ * Galeria: fotos ilustrativas (Unsplash, licença gratuita) e imagens
+ * geradas do próprio modelo 3D da casa (public/renders).
+ */
+export const gallery = [
+  { src: 'photos/fachada.jpg', thumb: 'photos/fachada-sm.jpg', caption: 'Fachada com ripado de madeira', kind: 'Foto ilustrativa' },
+  { src: 'photos/piscina.jpg', thumb: 'photos/piscina-sm.jpg', caption: 'Piscina e deck', kind: 'Foto ilustrativa' },
+  { src: 'photos/estar.jpg', thumb: 'photos/estar-sm.jpg', caption: 'Estar aberto para o jardim', kind: 'Foto ilustrativa' },
+  { src: 'photos/cozinha.jpg', thumb: 'photos/cozinha-sm.jpg', caption: 'Cozinha com ilha', kind: 'Foto ilustrativa' },
+  { src: 'photos/suite.jpg', thumb: 'photos/suite-sm.jpg', caption: 'Suíte master', kind: 'Foto ilustrativa' },
+  { src: 'photos/banho.jpg', thumb: 'photos/banho-sm.jpg', caption: 'Banho da suíte', kind: 'Foto ilustrativa' },
+  { src: 'photos/gourmet.jpg', thumb: 'photos/gourmet-sm.jpg', caption: 'Varanda gourmet', kind: 'Foto ilustrativa' },
+  { src: 'renders/maquete.jpg', thumb: 'renders/maquete.jpg', caption: 'Maquete 3D da Casa Jardim', kind: 'Modelo 3D' },
+  { src: 'photos/noite.jpg', thumb: 'photos/noite-sm.jpg', caption: 'Iluminação noturna', kind: 'Foto ilustrativa' },
+  { src: 'renders/noite.jpg', thumb: 'renders/noite.jpg', caption: 'A casa à noite no modelo 3D', kind: 'Modelo 3D' },
 ];
 
 export function initGallery() {
@@ -17,12 +22,12 @@ export function initGallery() {
   const box = document.getElementById('lightbox');
   if (!grid || !box) return;
 
-  grid.innerHTML = renders
+  grid.innerHTML = gallery
     .map((r, i) => `
       <button class="gallery-item reveal" data-index="${i}" aria-label="Ampliar: ${r.caption}">
-        <figure style="margin:0;height:100%">
-          <img src="${BASE}renders/${r.file}" alt="${r.caption}" loading="lazy" decoding="async" />
-          <figcaption>${r.caption}</figcaption>
+        <figure>
+          <img src="${BASE}${r.thumb}" alt="${r.caption}" loading="lazy" decoding="async" />
+          <figcaption><span>${r.kind}</span>${r.caption}</figcaption>
         </figure>
       </button>`)
     .join('');
@@ -31,11 +36,10 @@ export function initGallery() {
   grid.querySelectorAll('img').forEach((img) => {
     img.addEventListener('error', () => {
       img.closest('.gallery-item')?.remove();
-      if (!visible().length) grid.innerHTML = '<p class="gallery-empty">As imagens da galeria estão sendo geradas a partir do modelo 3D.</p>';
+      if (!visible().length) grid.innerHTML = '<p class="gallery-empty">Imagens indisponíveis no momento.</p>';
     });
   });
 
-  // Reaplica a animação de entrada nos itens criados agora
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
@@ -51,10 +55,10 @@ export function initGallery() {
     const items = visible();
     if (!items.length) return;
     index = (i + items.length) % items.length;
-    const r = renders[Number(items[index].dataset.index)];
-    img.src = `${BASE}renders/${r.file}`;
+    const r = gallery[Number(items[index].dataset.index)];
+    img.src = `${BASE}${r.src}`;
     img.alt = r.caption;
-    cap.textContent = r.caption;
+    cap.textContent = `${r.caption} · ${r.kind}`;
   };
   const open = (i) => {
     lastFocus = document.activeElement;
