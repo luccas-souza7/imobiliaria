@@ -73,47 +73,48 @@
           <source media="(max-aspect-ratio: 1/1)" srcset="/hero/poster-m.jpg" />
           <img src="/hero/poster-d.jpg" alt="" fetchpriority="high" />
         </picture>
-        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <video class="hero-video" id="hero-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <div class="hero-shade" aria-hidden="true"></div>
 
         <div class="hero-panels container">
-          <div class="hero-panel is-active" data-from="0" data-to="0.17">
-            <p class="eyebrow">Lançamento · Casa modelo disponível</p>
-            <h1 class="hero-title">Casa <em>Jardim</em></h1>
-            <p class="hero-lead">Residência térrea com piscina, varanda gourmet e jardim. Role para sobrevoar a casa.</p>
+          <div class="hero-panel" data-from="0" data-to="0.18">
+            <p class="eyebrow hp-line">Lançamento · casa modelo aberta para visitas</p>
+            <h1 class="hero-title hp-line">Casa <em>Jardim</em></h1>
+            <p class="hero-lead hp-line">Casa térrea de 160 m² com piscina, varanda gourmet e 640 m² de terreno na Serra da Mantiqueira. Role a página para sobrevoar.</p>
           </div>
-          <div class="hero-panel" data-from="0.2" data-to="0.38">
-            <p class="eyebrow">01 · Lazer</p>
-            <h2 class="hero-h2">Piscina de <em>7 × 4 m</em></h2>
-            <p class="hero-lead">Cercada por deck de madeira e espreguiçadeiras, com sol a tarde inteira.</p>
+          <div class="hero-panel" data-from="0.18" data-to="0.39">
+            <p class="eyebrow hp-line">01 · Lazer</p>
+            <h2 class="hero-h2 hp-line">Piscina de <em>7 × 4 m</em></h2>
+            <p class="hero-lead hp-line">O deck de madeira cerca a piscina e pega sol até o fim da tarde.</p>
           </div>
-          <div class="hero-panel" data-from="0.41" data-to="0.58">
-            <p class="eyebrow">02 · Convívio</p>
-            <h2 class="hero-h2">Varanda gourmet com <em>pergolado</em></h2>
-            <p class="hero-lead">31 m² de área coberta, churrasqueira e mesa para 8, de frente para a piscina.</p>
+          <div class="hero-panel" data-from="0.39" data-to="0.6">
+            <p class="eyebrow hp-line">02 · Convívio</p>
+            <h2 class="hero-h2 hp-line">Varanda gourmet sob <em>pergolado</em></h2>
+            <p class="hero-lead hp-line">São 31 m² cobertos, com churrasqueira e mesa para oito pessoas, de frente para a água.</p>
           </div>
-          <div class="hero-panel" data-from="0.61" data-to="0.78">
-            <p class="eyebrow">03 · Terreno</p>
-            <h2 class="hero-h2"><em>640 m²</em> cercados de verde</h2>
-            <p class="hero-lead">Muros de pedra, oliveiras e uma rua tranquila, sem vizinho colado.</p>
+          <div class="hero-panel" data-from="0.6" data-to="0.8">
+            <p class="eyebrow hp-line">03 · Terreno</p>
+            <h2 class="hero-h2 hp-line"><em>640 m²</em> entre oliveiras</h2>
+            <p class="hero-lead hp-line">Muros de pedra, jardim nos fundos e uma estrada de pouco movimento na frente.</p>
           </div>
-          <div class="hero-panel hero-panel-final" data-from="0.81" data-to="1.01">
-            <p class="eyebrow">Casa Jardim · R$ 2.380.000</p>
-            <ul class="hero-stats" aria-label="Resumo do imóvel">
+          <div class="hero-panel hero-panel-final" data-from="0.8" data-to="1.01">
+            <p class="eyebrow hp-line">Casa Jardim · R$ 2.380.000</p>
+            <ul class="hero-stats hp-line" aria-label="Resumo do imóvel">
               <li><strong>160</strong><span>m² térreos</span></li>
               <li><strong>3</strong><span>quartos, 1 suíte</span></li>
               <li><strong>2</strong><span>vagas cobertas</span></li>
               <li><strong>640</strong><span>m² de terreno</span></li>
             </ul>
-            <div class="hero-actions">
+            <div class="hero-actions hp-line">
               <a class="btn btn-gold" href="#planta">Explorar a planta 3D</a>
               <a class="btn btn-ghost-light" href="#contato" data-schedule>Agendar visita</a>
             </div>
           </div>
         </div>
 
+        <div class="hero-loading" aria-hidden="true"><span></span></div>
         <div class="hero-progress" aria-hidden="true"><span></span></div>
-        <p class="hero-scrollcue" aria-hidden="true"><span></span>Role</p>
+        <p class="hero-scrollcue" aria-hidden="true"><span></span>Role para sobrevoar</p>
         <p class="hero-credit">Imagem aérea ilustrativa · Pexels</p>
       </div>
     </section>
