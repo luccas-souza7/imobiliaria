@@ -130,7 +130,7 @@ body.admin { background: #f2efe8; min-height: 100vh; }
 .d-info dt { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 .d-info dd { margin: 2px 0 0; font-size: 14px; font-weight: 500; word-break: break-word; }
 .d-msg { margin: 0 0 18px; padding: 14px 16px; border-left: 3px solid var(--gold); background: var(--sand-2); border-radius: 0 10px 10px 0; font-family: var(--serif); font-size: 19px; font-style: italic; }
-.drawer h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); margin: 22px 0 10px; font-weight: 700; }
+.drawer h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--gold-ink); margin: 22px 0 10px; font-weight: 700; }
 .d-note { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
 .d-note textarea { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); resize: vertical; font-size: 14px; }
 .notes li { background: var(--white); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px; }

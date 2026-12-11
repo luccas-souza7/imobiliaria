@@ -44,6 +44,8 @@
 .main-nav.is-open a:nth-child(6) { transition-delay: .2s; } .main-nav.is-open a:nth-child(7) { transition-delay: .24s; }
 .main-nav a:hover, .main-nav a.is-active { color: var(--gold-2); }
 .main-nav .nav-highlight { color: var(--gold-2); }
+.main-nav .menu-cta { font-family: var(--sans); font-size: 15px; margin-top: 22px; padding: 16px; border: 0; color: #1c1a14; }
+.main-nav .menu-cta:hover { color: #1c1a14; }
 
 @media (min-width: 560px) {
   .header-cta { display: inline-flex; margin-left: auto; }
@@ -70,6 +72,7 @@
   .main-nav a:hover, .main-nav a.is-active { opacity: 1; color: inherit; }
   .main-nav a:hover::after, .main-nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
   .main-nav .nav-highlight { color: var(--gold-2); font-weight: 700; }
+  .main-nav .menu-cta { display: none; }
   .site-header.is-solid .main-nav .nav-highlight { color: var(--gold); }
 }
 
@@ -304,7 +307,7 @@
 .post-card-body p:not(.post-meta) { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
 .post-card-body .link-arrow { margin-top: auto; align-self: flex-start; font-size: 14px; }
 .post-meta { margin: 0; font-size: 12px; color: var(--muted); }
-.post-cat { color: var(--gold); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+.post-cat { color: var(--gold-ink); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
 @media (min-width: 720px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .post-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
 
@@ -440,3 +443,6 @@
   .hero-panels { position: relative; padding: 40vh 0 60px; height: auto; }
   .hp-line { opacity: 1; transform: none; filter: none; }
 }
+
+/* Sem JavaScript: o primeiro bloco do hero aparece normalmente */
+html:not(.js-motion) .hero-panel:first-child .hp-line { opacity: 1; transform: none; filter: none; }

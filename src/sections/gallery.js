@@ -14,7 +14,7 @@ export const gallery = [
   { src: 'renders/noite.jpg', thumb: 'renders/noite.jpg', caption: 'A Casa Jardim à noite', kind: 'Modelo 3D' },
   { src: 'photos/banho.jpg', thumb: 'photos/banho-sm.jpg', caption: 'Banho da suíte', kind: 'Foto ilustrativa' },
   { src: 'photos/gourmet.jpg', thumb: 'photos/gourmet-sm.jpg', caption: 'Varanda gourmet', kind: 'Foto ilustrativa' },
-  { src: 'photos/noite.jpg', thumb: 'photos/noite-sm.jpg', caption: 'Iluminação noturna', kind: 'Foto ilustrativa' },
+  { src: 'renders/bairro-noite.jpg', thumb: 'renders/bairro-noite.jpg', caption: 'O condomínio Vale das Oliveiras à noite', kind: 'Modelo 3D' },
   { src: 'renders/maquete.jpg', thumb: 'renders/maquete.jpg', caption: 'Maquete 3D: abra a planta interativa para explorar', kind: 'Modelo 3D' },
 ];
 

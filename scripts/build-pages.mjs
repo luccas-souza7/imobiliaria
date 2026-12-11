@@ -84,6 +84,7 @@ function header(active) {
         ${a(`${BASE}#localizacao`, 'Localização')}
         ${a(`${BASE}blog/`, 'Blog', 'blog')}
         ${a(`${BASE}#contato`, 'Contato')}
+        <a class="btn btn-gold menu-cta" href="${BASE}#contato">Agendar visita</a>
       </nav>
       <a class="btn btn-gold btn-sm header-cta" href="${BASE}#contato">Agendar visita</a>
       <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu" data-menu-toggle>

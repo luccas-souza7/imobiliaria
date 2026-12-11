@@ -33,7 +33,7 @@ export async function createViewer(el) {
   // Deixa o loader aparecer antes do trabalho pesado
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
 
-  const { renderer, scene, camera, resize, setNight, render: renderFrame, composer } = createScene(canvasHost, { mobile });
+  const { renderer, scene, camera, resize, setNight, render: renderFrame, composer, degrade } = createScene(canvasHost, { mobile });
   const M = createMaterials(renderer);
   const house = buildHouse(M);
   house.glassMat = M.glass;
@@ -123,23 +123,35 @@ export async function createViewer(el) {
     return { el: b, pos: new THREE.Vector3(r.labelAt[0], y, r.labelAt[1]), id: r.id };
   });
   const tmp = new THREE.Vector3();
+  // prioridade: selecionado primeiro, depois os cômodos maiores
+  const byPriority = [...labels].sort((a, b) => roomById.get(b.id).area - roomById.get(a.id).area);
+  const placed = [];
   function updateLabels() {
     if (state.mode === 'walk' || state.plan2d) return;
     const w = canvasHost.clientWidth;
     const h = canvasHost.clientHeight;
     const dist = camera.position.distanceTo(controls.target);
-    const compact = dist > 30;
-    const far = dist > 60;
-    for (const l of labels) {
+    const far = dist > (mobile ? 55 : 70);
+    placed.length = 0;
+    const order = state.selected ? [labels.find((l) => l.id === state.selected), ...byPriority.filter((l) => l.id !== state.selected)] : byPriority;
+    for (const l of order) {
       tmp.copy(l.pos);
       if (state.roof) tmp.y = 3.4;
       tmp.project(camera);
-      const visible = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
-      const small = roomById.get(l.id).area < 6;
-      const hide = !visible || (l.id !== state.selected && ((compact && small) || far));
+      const sx = ((tmp.x + 1) / 2) * w;
+      const sy = ((1 - tmp.y) / 2) * h;
+      if (!l.size) l.size = [l.el.offsetWidth || 90, l.el.offsetHeight || 26];
+      const [lw, lh] = l.size;
+      const rect = [sx - lw / 2 - 3, sy - lh / 2 - 2, sx + lw / 2 + 3, sy + lh / 2 + 2];
+      const inView = tmp.z < 1 && rect[0] > 4 && rect[2] < w - 4 && rect[1] > 4 && rect[3] < h - 4;
+      const overlaps = placed.some((p) => rect[0] < p[2] && rect[2] > p[0] && rect[1] < p[3] && rect[3] > p[1]);
+      const hide = !inView || (l.id !== state.selected && (far || overlaps));
       l.el.style.opacity = hide ? '0' : '1';
       l.el.style.pointerEvents = hide ? 'none' : '';
-      if (!hide) l.el.style.transform = `translate(-50%, -50%) translate(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px)`;
+      if (!hide) {
+        placed.push(rect);
+        l.el.style.transform = `translate(-50%, -50%) translate(${sx}px, ${sy}px)`;
+      }
     }
   }
 
@@ -460,8 +472,19 @@ export async function createViewer(el) {
   let running = false;
   let walkCheck = 0;
   let viewOffset = 0;
+  let viewOffsetY = 0;
+  // qualidade adaptativa: média móvel do tempo de quadro
+  let slowTime = 0;
+  let perfWarm = 0;
   function tick() {
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const raw = clock.getDelta();
+    const dt = Math.min(raw, 0.05);
+    perfWarm += raw;
+    if (raw > 0.25) perfWarm = 0; // pausa (aba em segundo plano): não conta
+    if (perfWarm > 3 && !document.hidden) {
+      slowTime = raw > 1 / 28 ? slowTime + raw : Math.max(0, slowTime - raw * 0.5);
+      if (slowTime > 2.5) { slowTime = 0; perfWarm = 0; const what = degrade(); if (what) console.info('[3D] qualidade reduzida:', what); }
+    }
 
     if (pendingHover) {
       const id = roomAt(...pendingHover);
@@ -519,12 +542,16 @@ export async function createViewer(el) {
     M.textures.water.offset.x += dt * 0.02;
     M.textures.water.offset.y += dt * 0.013;
 
-    // desloca a imagem para a esquerda quando o cartão ocupa a direita
+    // desloca a imagem quando o cartão cobre parte do visor:
+    // para a esquerda no desktop (cartão à direita) e para cima no celular (cartão embaixo)
     const w = canvasHost.clientWidth;
     const h = canvasHost.clientHeight;
-    const wantOffset = !mobile && !card.hidden && state.mode !== 'walk' && !state.plan2d ? (card.offsetWidth + 32) / 2 : 0;
-    viewOffset += (wantOffset - viewOffset) * Math.min(1, dt * 6);
-    if (Math.abs(viewOffset) > 0.5) camera.setViewOffset(w, h, viewOffset, 0, w, h);
+    const cardOn = !card.hidden && state.mode !== 'walk' && !state.plan2d;
+    const wantX = cardOn && !mobile ? (card.offsetWidth + 32) / 2 : 0;
+    const wantY = cardOn && mobile ? Math.min(h * 0.32, card.offsetHeight * 0.55) : 0;
+    viewOffset += (wantX - viewOffset) * Math.min(1, dt * 6);
+    viewOffsetY += (wantY - viewOffsetY) * Math.min(1, dt * 6);
+    if (Math.abs(viewOffset) > 0.5 || Math.abs(viewOffsetY) > 0.5) camera.setViewOffset(w, h, viewOffset, viewOffsetY, w, h);
     else if (camera.view?.enabled) camera.clearViewOffset();
 
     updateLabels();

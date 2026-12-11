@@ -12,7 +12,7 @@ Site de imobiliária com **planta 3D navegável**, agendamento de visitas e pain
 ## O que tem
 
 ### Hero com vídeo na rolagem
-O topo é um vídeo aéreo em tela cheia que avança conforme a pessoa rola a página, com as informações da casa aparecendo ao longo do sobrevoo. O vídeo foi convertido em quadros WebP: um conjunto paisagem para desktop e um retrato 9:16 para celular (o site é mobile first). Os quadros carregam aos poucos e se misturam para a animação ficar suave.
+O topo é um vídeo aéreo em tela cheia que avança conforme a pessoa rola a página, com as informações da casa entrando linha a linha ao longo do sobrevoo. O vídeo foi recodificado em H.264 com quadro-chave a cada 8 quadros, o que deixa a busca por tempo instantânea, e há uma versão paisagem para desktop e outra retrato 9:16 para celular (o site é mobile first). O download começa depois que a página carrega.
 
 ### Planta 3D interativa
 A casa (térrea, 160 m², 3 quartos, piscina) foi projetada para este projeto, e o modelo 3D é **gerado por código a partir da planta**, sem arquivos de modelagem.
@@ -21,7 +21,8 @@ A casa (térrea, 160 m², 3 quartos, piscina) foi projetada para este projeto, e
 - **Planta:** vista de cima, mais uma **planta baixa 2D em SVG** com zoom e arraste.
 - **Passeio:** caminhar por dentro da casa em 1ª pessoa (WASD e mouse, ou joystick no celular), com colisão em paredes e móveis.
 - **Clique em um cômodo:** a câmera vai até ele e um cartão mostra a área, as medidas e a descrição.
-- **Entorno**: casas vizinhas, olival, estrada rural com muros de pedra, morros, nuvens e sol. O exterior (deck escuro, pergolado branco, muros brancos e oliveiras) segue a vila do vídeo do hero.
+- **Condomínio completo**: o Vale das Oliveiras tem duas ruas asfaltadas, transversais, calçadas, postes, portaria, praça com lago e cerca de 40 casas geradas por código (térreas, sobrados e casas de campo), com piscinas, carros e ciprestes, além de olival, colinas, nuvens e céu com halo do sol. O exterior da Casa Jardim (deck escuro, pergolado branco, muros e oliveiras) segue a vila do vídeo do hero.
+- **Luz e acabamento**: sombras em todo o bairro, reflexos gerados a partir do céu, oclusão de ambiente no desktop e brilho das luzes à noite. Em aparelhos lentos o visor reduz a qualidade sozinho.
 - **Tour guiado** pelos 17 ambientes, **dia/noite** (com a iluminação interna e a da piscina acesas) e botões para mostrar ou ocultar móveis e telhado.
 
 ### Agendamento e solicitação de contato
@@ -32,6 +33,12 @@ O cliente não cria conta. Ele faz uma solicitação em etapas:
 4. deixa os dados de contato, com consentimento LGPD.
 
 No fim recebe um **protocolo**, um arquivo **.ics** para a agenda e um resumo para guardar no WhatsApp. O cômodo que a pessoa olhava na planta 3D vai junto na solicitação.
+
+### Conteúdo e SEO
+- Simulador de financiamento (SAC e Price), passo a passo da compra e perguntas frequentes.
+- Blog com 6 artigos (visita, documentos, SAC ou Price, térrea ou sobrado, piscina, vida na serra), com sumário, barra de leitura e compartilhamento.
+- Termos de uso, política de privacidade (LGPD) e aviso de cookies.
+- Dados estruturados (RealEstateAgent, RealEstateListing, FAQPage, BlogPosting e BreadcrumbList), sitemap e preview de link para WhatsApp e redes.
 
 ### Painel do corretor (`/corretor/`)
 - **Funil** em kanban (Novo → Em contato → Visita agendada → Proposta → Fechado/Perdido), com arrastar e soltar.
@@ -47,11 +54,13 @@ src/
   plan/house.js        fonte única da planta: cômodos, paredes, aberturas, móveis
   plan/geometry.js     trechos de parede, peitoris e vergas (usado no 2D e no 3D)
   plan/plan2d.js       gera a planta baixa em SVG (navegador e Node)
+  content/             artigos do blog e documentos legais (HTML)
   viewer/              Three.js: cena, materiais procedurais, casa, móveis, passeio
   data/                "banco" de leads (IndexedDB), horários, seed e .ics
   sections/            seções da landing e formulário de agendamento
   admin/               painel do corretor
 scripts/export-plan.mjs  exporta public/planta-casa-jardim.svg antes do build
+scripts/build-pages.mjs  gera blog, termos, privacidade e sitemap a partir de src/content
 ```
 
 Como a planta 2D, o modelo 3D e a ficha técnica saem do mesmo `house.js`, os três não divergem. As áreas da ficha são calculadas a partir dos polígonos dos cômodos.
@@ -71,7 +80,7 @@ npm run preview
 O deploy roda em cada push na `main`, pelo GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Stack
-Vite · JavaScript sem framework · Three.js · CSS puro · IndexedDB · GitHub Pages
+Vite · JavaScript sem framework · Three.js (pós-processamento GTAO e bloom) · Lenis · CSS puro · IndexedDB · GitHub Pages
 
 ## Créditos das imagens
 O vídeo aéreo do hero é de Philippe Weickmann, publicado no [Pexels](https://www.pexels.com) sob a licença Pexels.

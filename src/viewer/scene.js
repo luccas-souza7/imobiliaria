@@ -64,7 +64,7 @@ function makeSkyMaterial() {
 
 export function createScene(container, { mobile }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -210,5 +210,21 @@ export function createScene(container, { mobile }) {
     }
   }
 
-  return { renderer, scene, camera, sun, hemi, resize, setNight, render, composer };
+  /** Reduz a qualidade se o aparelho não acompanhar (chamado pelo laço). */
+  let degraded = 0;
+  function degrade() {
+    degraded++;
+    if (degraded === 1 && gtao) { gtao.enabled = false; return 'sem oclusão de ambiente'; }
+    if (degraded <= 2) {
+      renderer.setPixelRatio(1);
+      resize();
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.map?.dispose();
+      sun.shadow.map = null;
+      return 'resolução 1x';
+    }
+    return null;
+  }
+
+  return { renderer, scene, camera, sun, hemi, resize, setNight, render, composer, degrade };
 }

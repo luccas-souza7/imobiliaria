@@ -4,7 +4,7 @@
 :root {
   --ink: #1d2420;
   --ink-soft: #4a544e;
-  --muted: #7d867f;
+  --muted: #5f6862;
   --forest: #24332a;
   --forest-2: #34493b;
   --sage: #6f8a74;
@@ -14,6 +14,7 @@
   --white: #ffffff;
   --gold: #b08d57;
   --gold-2: #c9a56c;
+  --gold-ink: #8a6a36; /* dourado para texto pequeno em fundo claro (contraste AA) */
   --line: rgba(29, 36, 32, 0.12);
   --line-light: rgba(255, 255, 255, 0.18);
   --danger: #b4513d;
@@ -75,8 +76,8 @@ table { border-collapse: collapse; }
 .container-wide { width: min(1440px, 100% - 32px); margin-inline: auto; }
 
 .eyebrow {
-  font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold-ink); margin-bottom: 18px;
 }
 
 .section { padding: clamp(80px, 11vw, 140px) 0; }
@@ -154,3 +155,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Em fundos escuros o dourado claro mantém o contraste */
+.features .eyebrow, .schedule .eyebrow, .cta-band .eyebrow, .post-hero .eyebrow, .site-footer .eyebrow { color: var(--gold-2); }

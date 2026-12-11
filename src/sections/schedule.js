@@ -162,7 +162,7 @@ export function initSchedule(host) {
             <select name="bestTime"><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label>
         </div>
         <label class="sch-check"><input type="checkbox" name="consent" ${data.consent ? 'checked' : ''}/>
-          <span>Autorizo o uso dos meus dados apenas para este atendimento, conforme a LGPD.</span></label>
+          <span>Autorizo o uso dos meus dados apenas para este atendimento, conforme a <a href="${BASE}privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
         ${data.mode === 'visita' && data.visit.date ? `<p class="sch-summary">Visita ${data.visit.type === 'video' ? 'por vídeo' : 'presencial'} · ${formatVisit(data.visit)}</p>` : ''}`;
       body.querySelector('[name=contactPref]').value = data.contactPref;
       body.querySelector('[name=bestTime]').value = data.bestTime;

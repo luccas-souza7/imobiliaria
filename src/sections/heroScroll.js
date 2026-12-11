@@ -110,11 +110,18 @@ export function initHeroScroll() {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => {
     const want = portrait() ? 'm' : 'd';
-    if (want !== variant) load(want);
+    if (started && want !== variant) load(want);
+    else variant = want;
     onScroll();
   });
 
-  load(variant);
+  // O vídeo começa a baixar depois que a página termina de carregar (o pôster
+  // já está na tela), ou antes, na primeira rolagem.
+  let started = false;
+  const start = () => { if (started) return; started = true; load(variant); };
+  if (document.readyState === 'complete') setTimeout(start, 250);
+  else window.addEventListener('load', () => setTimeout(start, 250), { once: true });
+  window.addEventListener('scroll', start, { once: true, passive: true });
   onScroll();
   raf = requestAnimationFrame(frame);
 }
