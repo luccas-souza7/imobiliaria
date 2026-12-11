@@ -39,9 +39,10 @@ export function buildHouse(M) {
   site.name = 'entorno';
   root.add(site);
 
-  const outer = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), M.ground);
-  outer.rotation.x = -Math.PI / 2;
-  outer.position.set(8, -0.02, 2);
+  // Terreno do entorno com recorte do lote (a piscina é rebaixada e não pode ficar coberta)
+  const big = [[-122, -128], [138, -128], [138, 132], [-122, 132]];
+  const outer = new THREE.Mesh(shapeFromPoly(big, [rectPoly(LOT).reverse()]), M.ground);
+  outer.position.y = -0.02;
   outer.receiveShadow = true;
   site.add(outer);
 

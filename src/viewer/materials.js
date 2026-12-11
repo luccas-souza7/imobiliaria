@@ -146,7 +146,7 @@ export function createMaterials(renderer) {
     wall: std({ color: 0xf3efe7, roughness: 0.92 }),
     wallCap: std({ color: 0x2b322d, roughness: 0.8 }),
     wallAccent: std({ map: tex.wood, color: 0xb89a74, roughness: 0.7 }),
-    slab: std({ color: 0xf1ede6, roughness: 0.9 }),
+    slab: std({ color: 0xf1ede6, roughness: 0.9, emissive: 0x3b3934, emissiveIntensity: 0.6 }),
     slabEdge: std({ color: 0x3a3f3b, roughness: 0.7 }),
     frame: std({ color: 0x2a2e2d, roughness: 0.45, metalness: 0.6 }),
     glass: new THREE.MeshStandardMaterial({

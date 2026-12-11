@@ -26,7 +26,16 @@ export function createScene(container, { mobile }) {
     fog: false,
     uniforms: { top: { value: SKY.day.top.clone() }, bottom: { value: SKY.day.bottom.clone() } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y*1.4+0.15,0.0,1.0); gl_FragColor = vec4(mix(bottom, top, pow(h,0.8)),1.0); #include <colorspace_fragment> }',
+    fragmentShader: [
+      'uniform vec3 top;',
+      'uniform vec3 bottom;',
+      'varying vec3 vP;',
+      'void main() {',
+      '  float h = clamp(vP.y * 1.4 + 0.15, 0.0, 1.0);',
+      '  gl_FragColor = vec4(mix(bottom, top, pow(h, 0.8)), 1.0);',
+      '  #include <colorspace_fragment>',
+      '}',
+    ].join(String.fromCharCode(10)),
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), skyMat);
   scene.add(sky);

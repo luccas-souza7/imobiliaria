@@ -10,11 +10,12 @@ export const gallery = [
   { src: 'photos/estar.jpg', thumb: 'photos/estar-sm.jpg', caption: 'Estar aberto para o jardim', kind: 'Foto ilustrativa' },
   { src: 'photos/cozinha.jpg', thumb: 'photos/cozinha-sm.jpg', caption: 'Cozinha com ilha', kind: 'Foto ilustrativa' },
   { src: 'photos/suite.jpg', thumb: 'photos/suite-sm.jpg', caption: 'Suíte master', kind: 'Foto ilustrativa' },
+  { src: 'renders/fundos.jpg', thumb: 'renders/fundos.jpg', caption: 'Piscina e varanda gourmet da Casa Jardim', kind: 'Modelo 3D' },
+  { src: 'renders/noite.jpg', thumb: 'renders/noite.jpg', caption: 'A Casa Jardim à noite', kind: 'Modelo 3D' },
   { src: 'photos/banho.jpg', thumb: 'photos/banho-sm.jpg', caption: 'Banho da suíte', kind: 'Foto ilustrativa' },
   { src: 'photos/gourmet.jpg', thumb: 'photos/gourmet-sm.jpg', caption: 'Varanda gourmet', kind: 'Foto ilustrativa' },
-  { src: 'renders/maquete.jpg', thumb: 'renders/maquete.jpg', caption: 'Maquete 3D da Casa Jardim', kind: 'Modelo 3D' },
   { src: 'photos/noite.jpg', thumb: 'photos/noite-sm.jpg', caption: 'Iluminação noturna', kind: 'Foto ilustrativa' },
-  { src: 'renders/noite.jpg', thumb: 'renders/noite.jpg', caption: 'A casa à noite no modelo 3D', kind: 'Modelo 3D' },
+  { src: 'renders/maquete.jpg', thumb: 'renders/maquete.jpg', caption: 'Maquete 3D: abra a planta interativa para explorar', kind: 'Modelo 3D' },
 ];
 
 export function initGallery() {
