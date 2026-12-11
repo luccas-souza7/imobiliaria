@@ -123,12 +123,34 @@ kbd {
   background: var(--white); box-shadow: 0 2px 0 var(--line); margin-right: 6px;
 }
 
-/* ---------- Animação de entrada ---------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+/* ---------- Animações (ver src/sections/motion.js) ---------- */
+.reveal { opacity: 0; transform: translate3d(0, 34px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
 .reveal.is-in { opacity: 1; transform: none; }
+
+/* Títulos palavra a palavra */
+[data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+[data-split] .w > span { display: inline-block; transform: translate3d(0, 105%, 0); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 55ms); }
+[data-split].is-in .w > span { transform: none; }
+html:not(.js-motion) [data-split] .w > span { transform: none; }
+
+/* Imagens reveladas por cortina */
+.img-reveal { clip-path: inset(0 0 100% 0); transition: clip-path 1.3s var(--ease); transition-delay: var(--d, 0ms); }
+.img-reveal img { transform: scale(1.12); transition: transform 1.8s var(--ease); }
+.img-reveal.is-in, .is-in .img-reveal { clip-path: inset(0 0 0 0); }
+.img-reveal.is-in img, .is-in .img-reveal img { transform: none; }
+
+[data-parallax] { will-change: transform; }
+
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .reveal, [data-split] .w > span, .img-reveal, .img-reveal img { opacity: 1; transform: none; clip-path: none; transition: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Lenis (rolagem suave) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }

@@ -1,9 +1,24 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+
+// Páginas: a inicial, o painel e as geradas por scripts/build-pages.mjs
+function pageInputs() {
+  const inputs = { main: resolve(root, 'index.html'), corretor: resolve(root, 'corretor/index.html') };
+  for (const dir of ['termos', 'privacidade']) {
+    if (existsSync(resolve(root, dir, 'index.html'))) inputs[dir] = resolve(root, dir, 'index.html');
+  }
+  if (existsSync(resolve(root, 'blog/index.html'))) {
+    inputs.blog = resolve(root, 'blog/index.html');
+    for (const d of readdirSync(resolve(root, 'blog'), { withFileTypes: true })) {
+      if (d.isDirectory()) inputs[`blog-${d.name}`] = resolve(root, 'blog', d.name, 'index.html');
+    }
+  }
+  return inputs;
+}
 
 /**
  * Só em desenvolvimento: recebe capturas do visor 3D (data URL) e salva em
@@ -42,10 +57,7 @@ export default defineConfig({
     target: 'es2020',
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      input: {
-        main: resolve(root, 'index.html'),
-        corretor: resolve(root, 'corretor/index.html'),
-      },
+      input: pageInputs(),
     },
   },
 });

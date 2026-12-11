@@ -8,9 +8,17 @@ export function initHeader() {
 
   // Sobre o hero (vídeo) o topo fica transparente; depois dele, sólido
   const hero = document.querySelector('.hero-scroll');
+  let lastY = window.scrollY;
   const onScroll = () => {
-    const solid = hero ? hero.getBoundingClientRect().bottom < 90 : window.scrollY > 40;
-    header.classList.toggle('is-solid', solid || header.classList.contains('menu-open'));
+    const y = window.scrollY;
+    const solid = hero ? hero.getBoundingClientRect().bottom < 90 : y > 40;
+    const open = header.classList.contains('menu-open');
+    header.classList.toggle('is-solid', solid || open);
+    // esconde ao descer (fora do hero) e volta ao subir
+    const inHero = hero && hero.getBoundingClientRect().bottom > 90;
+    if (!open && !inHero && y > lastY + 4 && y > 300) header.classList.add('is-hidden');
+    else if (y < lastY - 4 || inHero || y < 300) header.classList.remove('is-hidden');
+    lastY = y;
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -106,7 +114,9 @@ export function initScheduleLinks() {
     if (!a) return;
     e.preventDefault();
     const room = a.dataset.roomName;
-    document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+    const target = document.getElementById('contato');
+    if (window.__lenis) window.__lenis.scrollTo(target, { offset: -60 });
+    else target?.scrollIntoView({ behavior: 'smooth' });
     window.dispatchEvent(new CustomEvent('schedule:focus', { detail: { room } }));
   });
 }

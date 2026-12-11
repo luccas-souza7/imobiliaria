@@ -1,16 +1,23 @@
-import { initHeader, initReveal, initCounters, initSpecTable, initScheduleLinks } from './sections/site.js';
+import { initHeader, initCounters, initSpecTable, initScheduleLinks } from './sections/site.js';
 import { initGallery } from './sections/gallery.js';
 import { initHeroScroll } from './sections/heroScroll.js';
 import { initSchedule } from './sections/schedule.js';
+import { initSimulator } from './sections/simulator.js';
+import { initMotion } from './sections/motion.js';
+import { initConsent } from './sections/consent.js';
+import { initPostTeasers } from './sections/posts.js';
 
 initHeroScroll();
 initHeader();
-initReveal();
-initCounters();
 initSpecTable();
 initGallery();
+initPostTeasers();
+initMotion();
+initCounters();
+initSimulator();
 initSchedule(document.getElementById('schedule'));
 initScheduleLinks();
+initConsent();
 
 /* ---------- Visor 3D: carregado só quando a seção se aproxima ---------- */
 const viewerEl = document.getElementById('viewer');

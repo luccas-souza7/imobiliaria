@@ -3,3 +3,8 @@ dist/
 .DS_Store
 *.log
 .vite/
+/blog/
+/termos/
+/privacidade/
+/public/sitemap.xml
+/public/robots.txt

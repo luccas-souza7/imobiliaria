@@ -4,6 +4,8 @@ import { downloadIcs } from '../data/ics.js';
 const BASE = import.meta.env.BASE_URL;
 const WEEK = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MONTHS_LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const WEEK_LONG = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const BUDGETS = ['Até R$ 1,5 mi', 'R$ 1,5 a 2 mi', 'R$ 2 a 2,5 mi', 'Acima de R$ 2,5 mi'];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -33,6 +35,40 @@ export function initSchedule(host) {
   };
   let step = 0;
   let slots = null;
+  let calMonth = null;
+
+  function renderCalendar() {
+    const bySlot = new Map(slots.map((d) => [d.date, d]));
+    const first = slots[0].day;
+    const last = slots[slots.length - 1].day;
+    const y = calMonth.getFullYear();
+    const m = calMonth.getMonth();
+    const startPad = new Date(y, m, 1).getDay();
+    const daysIn = new Date(y, m + 1, 0).getDate();
+    const canPrev = new Date(y, m, 1) > new Date(first.getFullYear(), first.getMonth(), 1);
+    const canNext = new Date(y, m + 1, 1) <= last;
+    let cells = '';
+    for (let i = 0; i < startPad; i++) cells += '<span class="sch-cell is-pad"></span>';
+    for (let d = 1; d <= daysIn; d++) {
+      const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const slot = bySlot.get(key);
+      if (!slot) { cells += `<span class="sch-cell is-off" aria-hidden="true">${d}</span>`; continue; }
+      const free = slot.hours.filter((h) => h.free).length;
+      const state = slot.closed ? 'closed' : free ? (free <= 2 ? 'few' : 'free') : 'full';
+      const label = `${d} de ${MONTHS_LONG[m]}: ${slot.closed ? 'sem visitas' : free ? `${free} horários livres` : 'lotado'}`;
+      cells += `<button type="button" class="sch-cell is-${state} ${key === data.visit.date ? 'is-sel' : ''}" data-date="${key}" ${state === 'closed' || state === 'full' ? 'disabled' : ''} aria-label="${label}" aria-pressed="${key === data.visit.date}">${d}</button>`;
+    }
+    return `<div class="sch-cal">
+      <div class="sch-cal-head">
+        <button type="button" class="sch-cal-nav" data-cal="-1" ${canPrev ? '' : 'disabled'} aria-label="Mês anterior">‹</button>
+        <strong>${MONTHS_LONG[m][0].toUpperCase()}${MONTHS_LONG[m].slice(1)} de ${y}</strong>
+        <button type="button" class="sch-cal-nav" data-cal="1" ${canNext ? '' : 'disabled'} aria-label="Próximo mês">›</button>
+      </div>
+      <div class="sch-cal-week" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="sch-cal-grid">${cells}</div>
+      <p class="sch-cal-legend"><span class="lg free"></span>livre <span class="lg few"></span>últimos horários <span class="lg full"></span>lotado</p>
+    </div>`;
+  }
 
   const steps = () => (data.mode === 'visita' ? ['tipo', 'horario', 'interesse', 'contato'] : ['tipo', 'interesse', 'contato']);
   const LABELS = { tipo: 'Atendimento', horario: 'Data e horário', interesse: 'Seu interesse', contato: 'Seus dados' };
@@ -76,23 +112,21 @@ export function initSchedule(host) {
     }
     if (s === 'horario') {
       body.innerHTML = '<h3>Escolha o dia e o horário</h3><div class="sch-loading">Carregando agenda…</div>';
-      slots = await listSlots(30);
+      slots = await listSlots(45);
       if (steps()[step] !== 'horario') return;
       if (!data.visit.date) data.visit.date = slots.find((d) => !d.closed && d.hours.some((h) => h.free))?.date;
-      const day = slots.find((d) => d.date === data.visit.date);
+      const sel = slots.find((d) => d.date === data.visit.date);
+      if (!calMonth) calMonth = sel ? new Date(sel.day.getFullYear(), sel.day.getMonth(), 1) : new Date(slots[0].day.getFullYear(), slots[0].day.getMonth(), 1);
       body.innerHTML = `
         <h3>Escolha o dia e o horário</h3>
-        <div class="sch-days" role="listbox" aria-label="Dias disponíveis">
-          ${slots.map((d) => {
-            const free = d.hours.filter((h) => h.free).length;
-            const dis = d.closed || !free;
-            return `<button type="button" role="option" class="sch-day ${d.date === data.visit.date ? 'is-sel' : ''}" data-date="${d.date}" ${dis ? 'disabled' : ''} aria-selected="${d.date === data.visit.date}">
-              <small>${WEEK[d.day.getDay()]}</small><strong>${d.day.getDate()}</strong><small>${MONTHS[d.day.getMonth()]}</small>
-              <em>${d.closed ? 'fechado' : free ? `${free} livres` : 'lotado'}</em></button>`;
-          }).join('')}
-        </div>
-        <div class="sch-hours" role="listbox" aria-label="Horários">
-          ${day ? day.hours.map((h) => `<button type="button" role="option" class="sch-hour ${h.time === data.visit.time ? 'is-sel' : ''}" data-time="${h.time}" ${h.free ? '' : 'disabled'} aria-selected="${h.time === data.visit.time}">${h.time}${h.free ? '' : '<small>ocupado</small>'}</button>`).join('') : ''}
+        <div class="sch-cal-wrap">
+          ${renderCalendar()}
+          <div class="sch-hours-box">
+            <p class="sch-hours-title">${sel ? `Horários de ${WEEK_LONG[sel.day.getDay()]}, ${sel.day.getDate()} de ${MONTHS_LONG[sel.day.getMonth()]}` : 'Selecione um dia no calendário'}</p>
+            <div class="sch-hours" role="listbox" aria-label="Horários">
+              ${sel ? sel.hours.map((h) => `<button type="button" role="option" class="sch-hour ${h.time === data.visit.time ? 'is-sel' : ''}" data-time="${h.time}" ${h.free ? '' : 'disabled'} aria-selected="${h.time === data.visit.time}">${h.time}${h.free ? '' : '<small>ocupado</small>'}</button>`).join('') : ''}
+            </div>
+          </div>
         </div>
         <div class="sch-options two">
           ${option('vtype', 'presencial', 'Presencial', 'Na casa modelo, com um corretor', data.visit.type === 'presencial')}
@@ -226,6 +260,7 @@ export function initSchedule(host) {
     body.querySelector('[data-ics]')?.addEventListener('click', () => downloadIcs(lead));
     body.querySelector('[data-again]').addEventListener('click', () => {
       Object.assign(data, { visit: { date: null, time: null, type: 'presencial' }, message: '', consent: false, room: null });
+      calMonth = null;
       step = 0;
       renderStep();
     });
@@ -247,6 +282,13 @@ export function initSchedule(host) {
       collect();
       step = Math.max(0, step - 1);
       renderStep();
+    }
+    const nav = e.target.closest('[data-cal]');
+    if (nav && !nav.disabled) {
+      collect();
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(nav.dataset.cal), 1);
+      renderStep();
+      return;
     }
     const day = e.target.closest('[data-date]');
     if (day) {

@@ -8,10 +8,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "prebuild": "node scripts/export-plan.mjs",
-    "plan:export": "node scripts/export-plan.mjs"
+    "prebuild": "node scripts/export-plan.mjs && node scripts/build-pages.mjs",
+    "plan:export": "node scripts/export-plan.mjs",
+    "pages": "node scripts/build-pages.mjs",
+    "predev": "node scripts/export-plan.mjs && node scripts/build-pages.mjs"
   },
   "dependencies": {
+    "lenis": "^1.3.30",
     "three": "^0.187.0"
   },
   "devDependencies": {

@@ -1,0 +1,98 @@
+/* ==========================================================
+   Páginas internas: blog, artigos, termos e privacidade
+   ========================================================== */
+.subpage { --header-h: 66px; background: var(--paper); }
+.section-tight { padding: clamp(40px, 7vw, 80px) 0; }
+.section-title-sm { font-size: clamp(34px, 6vw, 48px); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 22px; }
+.crumbs a { color: inherit; text-decoration: none; }
+.crumbs a:hover { color: var(--forest); text-decoration: underline; }
+.crumbs span[aria-current] { color: var(--ink-soft); font-weight: 600; }
+
+.page-hero-plain { padding: calc(var(--header-h) + 44px) 0 28px; background: linear-gradient(180deg, var(--sand-2), var(--paper)); }
+.page-title { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 9vw, 76px); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 18px; max-width: 18ch; }
+.page-title em { font-style: italic; color: var(--gold); }
+.page-lead { font-size: 18px; color: var(--ink-soft); max-width: 58ch; }
+
+.post-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--ink-soft); transition: background .2s, color .2s, border-color .2s; }
+.chip:hover { border-color: var(--forest); }
+.chip.is-active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+
+@media (min-width: 1080px) {
+  .post-grid-page .post-card-big { grid-column: span 2; }
+  .post-grid-page .post-card-big .post-card-link { flex-direction: row; }
+  .post-grid-page .post-card-big .post-card-img { aspect-ratio: auto; flex: 1.2; }
+  .post-grid-page .post-card-big .post-card-body { flex: 1; padding: 32px; justify-content: center; }
+  .post-grid-page .post-card-big h3 { font-size: 36px; }
+}
+
+/* ---------- Artigo ---------- */
+.read-progress { position: fixed; z-index: 55; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; }
+.read-progress span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+
+.post-hero { position: relative; min-height: 70svh; display: flex; align-items: flex-end; color: var(--white); overflow: hidden; isolation: isolate; }
+.post-hero-media { position: absolute; inset: 0; z-index: -1; }
+.post-hero-media img { width: 100%; height: 115%; object-fit: cover; animation: heroIn 1.6s var(--ease) both; }
+@keyframes heroIn { from { transform: scale(1.1); filter: brightness(.7); } }
+.post-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,20,16,.45) 0%, rgba(14,20,16,.1) 35%, rgba(14,20,16,.86) 100%); }
+.post-hero-inner { padding: calc(var(--header-h) + 40px) 0 38px; }
+.post-hero .crumbs, .post-hero .crumbs span[aria-current] { color: rgba(255,255,255,.8); }
+.post-hero .crumbs a:hover { color: var(--white); }
+.post-hero .post-meta { color: rgba(255,255,255,.85); margin-bottom: 12px; }
+.post-hero .post-cat { color: var(--gold-2); }
+.post-hero .page-title { max-width: 22ch; margin: 0; text-shadow: 0 4px 30px rgba(0,0,0,.3); }
+
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 40px 0 20px; }
+.post-layout > *, .legal-layout > * { min-width: 0; }
+.post-toc { font-size: 14px; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--white); }
+.post-toc > p, .post-share p { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 0 0 10px; }
+.post-toc ol { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--muted); }
+.post-toc a { color: var(--ink-soft); text-decoration: none; transition: color .2s; }
+.post-toc a:hover, .post-toc a.is-active { color: var(--forest); font-weight: 600; }
+.post-share { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.post-share p { width: 100%; margin: 0; }
+.post-share a, .post-share .linklike { font-size: 13px; font-weight: 600; color: var(--forest); }
+@media (min-width: 1080px) {
+  .post-layout { grid-template-columns: 250px minmax(0, 720px); gap: 70px; justify-content: center; padding-top: 64px; }
+  .post-toc { position: sticky; top: 100px; align-self: start; background: transparent; border: 0; padding: 0; }
+}
+
+/* ---------- Texto corrido ---------- */
+.prose { font-size: 17.5px; line-height: 1.75; color: #2a312c; max-width: 720px; }
+.prose .lead { font-size: 21px; line-height: 1.6; color: var(--ink); margin-bottom: 1.4em; }
+.prose h2 { font-family: var(--serif); font-size: clamp(30px, 6vw, 38px); line-height: 1.15; margin: 1.8em 0 .5em; scroll-margin-top: 100px; }
+.prose h3 { font-family: var(--sans); font-size: 18px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--forest); }
+.prose p { margin: 0 0 1.1em; }
+.prose ul, .prose ol { margin: 0 0 1.3em; padding-left: 1.3em; list-style: revert; }
+.prose li { margin-bottom: .5em; }
+.prose li::marker { color: var(--gold); }
+.prose a { color: var(--forest); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.prose strong { color: var(--ink); }
+.prose .checklist { list-style: none; padding: 0; }
+.prose .checklist li { position: relative; padding: 14px 16px 14px 50px; background: var(--white); border-radius: 12px; border: 1px solid var(--line); margin-bottom: 10px; }
+.prose .checklist li::before {
+  content: ''; position: absolute; left: 16px; top: 17px; width: 20px; height: 20px; border-radius: 6px;
+  background: var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23c9a56c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.prose .formula { font-family: ui-monospace, Consolas, monospace; font-size: 15px; background: var(--sand-2); border-radius: 10px; padding: 14px 16px; }
+.prose .callout { background: #f5ecdc; border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; padding: 16px 18px; font-size: 15.5px; margin: 0 0 1.6em; }
+.table-scroll { overflow-x: auto; margin: 0 0 1.4em; }
+.post-table { width: 100%; min-width: 420px; font-size: 15px; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.post-table th, .post-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.post-table thead th { background: var(--forest); color: var(--white); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.post-table td { font-variant-numeric: tabular-nums; font-weight: 600; }
+.post-table tbody th { font-weight: 500; color: var(--ink-soft); }
+.post-author { margin-top: 2.4em !important; padding-top: 1.2em; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.related { background: var(--sand-2); }
+.legal-layout { display: flex; justify-content: center; }
+
+/* ---------- Faixa de chamada ---------- */
+.cta-band { background: var(--forest) url('/photos/gourmet-sm.jpg') center / cover; position: relative; color: var(--white); isolation: isolate; }
+.cta-band::before { content: ''; position: absolute; inset: 0; background: rgba(18, 26, 21, .86); z-index: -1; }
+.cta-band-inner { padding: clamp(50px, 9vw, 90px) 0; display: grid; gap: 22px; align-items: center; }
+.cta-band h2 { font-family: var(--serif); font-size: clamp(36px, 7vw, 54px); margin-bottom: 8px; }
+.cta-band p:not(.eyebrow) { margin: 0; opacity: .85; }
+.cta-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 900px) { .cta-band-inner { grid-template-columns: 1.3fr 1fr; } .cta-band-actions { justify-content: flex-end; } }
